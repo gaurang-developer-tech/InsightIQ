@@ -18,8 +18,28 @@ const requireApiLimit = async (req, res, next) => {
       return next();
     }
 
-    if (user.apiCount >= 10) {
-      const error = new Error('You have reached the maximum limit of 10 AI requests. Please upgrade your plan.');
+    const MAX_API_CALLS = 20;
+    const TWENTY_FOUR_HOURS = 24 * 60 * 60 * 1000;
+
+    let currentApiCount = user.apiCount;
+    
+    // Timestamp check methodology
+    const timeSinceLastReset = Date.now() - new Date(user.lastApiReset).getTime();
+    
+    if (timeSinceLastReset > TWENTY_FOUR_HOURS) {
+      // Reset limits
+      await prisma.user.update({
+        where: { id },
+        data: {
+          apiCount: 0,
+          lastApiReset: new Date()
+        }
+      });
+      currentApiCount = 0;
+    }
+
+    if (currentApiCount >= MAX_API_CALLS) {
+      const error = new Error(`You have reached the maximum limit of ${MAX_API_CALLS} AI requests per 24 hours. Please upgrade your plan.`);
       error.status = 429;
       throw error;
     }

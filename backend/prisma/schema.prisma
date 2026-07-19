@@ -24,7 +24,8 @@ model User {
   isActive  Boolean  @default(true)
   age       Int?
   company   String?
-  apiCount  Int      @default(0)
+  apiCount     Int      @default(0)
+  lastApiReset DateTime @default(now())
 
   datasets      Dataset[]
   dashboards    Dashboard[]
