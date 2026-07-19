@@ -1,0 +1,251 @@
+const fs = require('fs');
+const content = fs.readFileSync('c:\\\\buisness_dashboard\\\\data-processing\\\\src\\\\modules\\\\report_generator.py', 'utf8');
+
+const regex = /def _draw_header_bg[\s\S]*?def generate_report/m;
+
+const replacement = `def _draw_header_bg(c: rl_canvas.Canvas, doc: BaseDocTemplate) -> None:
+    """Draw the navy header band on page 1, and footers on every page."""
+    c.saveState()
+    
+    # Header band only on page 1
+    if doc.page == 1:
+        c.setFillColor(NAVY)
+        c.rect(0, PAGE_H - 2.8 * cm, PAGE_W, 2.8 * cm, fill=True, stroke=False)
+        # Accent stripe
+        c.setFillColor(INDIGO)
+        c.rect(0, PAGE_H - 2.8 * cm, 5 * mm, 2.8 * cm, fill=True, stroke=False)
+
+    # Footer on every page
+    c.setFillColor(SLATE_500)
+    c.setFont("Helvetica", 7)
+    c.drawString(MARGIN, 0.6 * cm,
+                 f"InsightIQ Executive Sales Report  •  Confidential  •  Generated {datetime.now().strftime('%d %B %Y %H:%M')}")
+    c.drawRightString(PAGE_W - MARGIN, 0.6 * cm,
+                      f"Page {doc.page} of 2")
+    c.restoreState()
+
+
+def _kpi_table(kpis: Dict[str, Any], st: Dict[str, ParagraphStyle]) -> Table:
+    """Build a horizontal KPI summary card table (3x2 grid)."""
+    rev   = kpis.get("total_revenue")
+    prof  = kpis.get("total_profit")
+    marg  = kpis.get("profit_margin_pct")
+    mom   = kpis.get("latest_mom_growth_pct")
+    ord_  = kpis.get("total_orders")
+    aov   = kpis.get("avg_order_value")
+
+    def fmt_currency(v):
+        if v is None: return "N/A"
+        if abs(v) >= 1_000_000: return f"\${v/1_000_000:.2f}M"
+        if abs(v) >= 1_000:     return f"\${v/1_000:.1f}K"
+        return f"\${v:,.0f}"
+
+    def fmt_pct(v, plus=False):
+        if v is None: return "N/A"
+        sign = "+" if (plus and v > 0) else ""
+        return f"{sign}{v:.1f}%"
+
+    metrics = [
+        ("Total Revenue",    fmt_currency(rev),  None),
+        ("Total Profit",     fmt_currency(prof),  None),
+        ("Profit Margin",    fmt_pct(marg),       "emerald" if (marg or 0) > 10 else "rose"),
+        ("MoM Growth",       fmt_pct(mom, True),  "emerald" if (mom or 0) > 0 else "rose"),
+        ("Total Orders",     f"{ord_:,}" if ord_ else "N/A", None),
+        ("Avg Order Value",  fmt_currency(aov),   None),
+    ]
+
+    cards = []
+    for label, value, sentiment in metrics:
+        val_color = EMERALD if sentiment == "emerald" else (ROSE if sentiment == "rose" else NAVY)
+        val_style = ParagraphStyle("kv", parent=st["kpi_value"], textColor=val_color)
+        
+        cell_tbl = Table(
+            [[Paragraph(value, val_style)], [Paragraph(label, st["kpi_label"])]],
+            colWidths=[None]
+        )
+        cell_tbl.setStyle(TableStyle([
+            ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ]))
+        cards.append(cell_tbl)
+
+    col_w = (PAGE_W - 2 * MARGIN) / 3
+    rows = [cards[0:3], cards[3:6]]
+
+    tbl = Table(rows, colWidths=[col_w] * 3)
+    tbl.setStyle(TableStyle([
+        ("BACKGROUND",   (0, 0), (-1, -1), SLATE_100),
+        ("BOX",          (0, 0), (-1, -1), 1, SLATE_200),
+        ("INNERGRID",    (0, 0), (-1, -1), 1, SLATE_200),
+        ("ALIGN",        (0, 0), (-1, -1), "CENTER"),
+        ("VALIGN",       (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING",   (0, 0), (-1, -1), 12),
+        ("BOTTOMPADDING",(0, 0), (-1, -1), 12),
+        ("LEFTPADDING",  (0, 0), (-1, -1), 4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+        ("ROUNDEDCORNERS", [4]),
+    ]))
+    return tbl
+
+
+def compile_pdf(
+    analysis: Dict[str, Any],
+    line_buf: io.BytesIO,
+    bar_buf: io.BytesIO,
+    pie_buf: io.BytesIO,
+    scatter_buf: io.BytesIO,
+    pandas_metadata: Dict[str, Any]
+) -> bytes:
+    """
+    Assembles the final 2-page PDF and returns the raw bytes.
+    Releases chart buffers after use.
+    """
+    out   = io.BytesIO()
+    st    = _build_styles()
+    avail = PAGE_W - 2 * MARGIN
+
+    doc = BaseDocTemplate(
+        out,
+        pagesize=A4,
+        leftMargin=MARGIN,
+        rightMargin=MARGIN,
+        topMargin=3.4 * cm,      # leave room for header band on page 1
+        bottomMargin=1.4 * cm,
+    )
+    frame = Frame(
+        MARGIN, doc.bottomMargin,
+        avail, PAGE_H - doc.topMargin - doc.bottomMargin,
+        id="normal",
+    )
+    
+    doc.addPageTemplates([
+        PageTemplate(id="main", frames=[frame], onPage=_draw_header_bg),
+    ])
+
+    story = []
+
+    # ── Page 1: Header Block ───────────────────────────────────────
+    story.append(Spacer(1, 0.1 * cm))
+    
+    dataset_name = pandas_metadata.get("dataset_name", "Sales Dataset")
+    user_name = pandas_metadata.get("user_name", "")
+    company_name = pandas_metadata.get("company_name", "")
+    
+    header_title = Paragraph(f"<b>Executive Sales Report</b>: {dataset_name}", st["report_title"])
+    subtitle_text = "Generated by InsightIQ AI"
+    if user_name:
+        subtitle_text += f" for {user_name}"
+    if company_name:
+        subtitle_text += f" ({company_name})"
+    
+    header_subtitle = Paragraph(subtitle_text, st["report_subtitle"])
+    
+    story.append(header_title)
+    story.append(Spacer(1, 4))
+    story.append(header_subtitle)
+    story.append(Spacer(1, 1.5 * cm))
+
+    # ── Dataset Profile Section ────────────────────────────────────
+    story.append(Paragraph("01  Dataset Profile", st["section_heading"]))
+    story.append(ColoredHR(avail, color=INDIGO))
+    story.append(Spacer(1, 0.3 * cm))
+    
+    profile_text = f"<b>File Name:</b> {pandas_metadata.get('file_name', 'N/A')} &nbsp;&nbsp;|&nbsp;&nbsp; "
+    profile_text += f"<b>Total Rows:</b> {pandas_metadata.get('total_rows', 0):,} &nbsp;&nbsp;|&nbsp;&nbsp; "
+    profile_text += f"<b>Date Range:</b> {pandas_metadata.get('date_range', 'N/A')}"
+    
+    story.append(Paragraph(profile_text, st["body"]))
+    story.append(Spacer(1, 0.6 * cm))
+
+    # ── KPI Grid ───────────────────────────────────────────────────
+    story.append(Paragraph("02  Key Performance Indicators", st["section_heading"]))
+    story.append(ColoredHR(avail, color=INDIGO))
+    story.append(Spacer(1, 0.3 * cm))
+    story.append(KeepTogether([_kpi_table(analysis.get("kpis", {}), st)]))
+    story.append(Spacer(1, 0.8 * cm))
+    
+    # ── AI-Driven Insights ─────────────────────────────────────────
+    story.append(Paragraph("03  AI-Driven Insights & Anomaly Detection", st["section_heading"]))
+    story.append(ColoredHR(avail, color=INDIGO))
+    story.append(Spacer(1, 0.3 * cm))
+
+    changes = analysis.get("noticeable_changes", [])
+    if not changes:
+        changes = ["No significant anomalies detected. KPIs are within expected ranges."]
+
+    bullet_icons = ["●", "●", "●"]
+    icon_colors  = [CHT_BLUE, CHT_TEAL, CHT_AMBER]
+
+    for i, insight in enumerate(changes):
+        icon  = bullet_icons[i % len(bullet_icons)]
+        icol  = colors.HexColor(icon_colors[i % len(icon_colors)])
+        row   = [[
+            Paragraph(f"<font color='#{icon_colors[i%3][1:]}'>{icon}</font>",
+                      ParagraphStyle("ic", fontName="Helvetica-Bold", fontSize=10,
+                                     textColor=icol, leading=14)),
+            Paragraph(insight, st["bullet"]),
+        ]]
+        itbl = Table(row, colWidths=[1.0 * cm, avail - 1.0 * cm])
+        itbl.setStyle(TableStyle([
+            ("BACKGROUND",    (0, 0), (-1, -1), SLATE_100),
+            ("LEFTPADDING",   (0, 0), (-1, -1), 8),
+            ("RIGHTPADDING",  (0, 0), (-1, -1), 10),
+            ("TOPPADDING",    (0, 0), (-1, -1), 8),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+            ("VALIGN",        (0, 0), (-1, -1), "TOP"),
+            ("LINEABOVE",     (0, 0), (-1, 0), 2, colors.HexColor(icon_colors[i%3])),
+            ("ROUNDEDCORNERS", [3]),
+        ]))
+        story.append(KeepTogether([itbl, Spacer(1, 0.25 * cm)]))
+
+    # ── Page Break for Visualizations ──────────────────────────────
+    story.append(PageBreak())
+
+    # ── Page 2: Expanded Visualizations ────────────────────────────
+    story.append(Spacer(1, 0.5 * cm))
+    story.append(Paragraph("04  Performance Visualisations", st["section_heading"]))
+    story.append(ColoredHR(avail, color=INDIGO))
+    story.append(Spacer(1, 0.3 * cm))
+
+    chart_w = avail / 2 - 3 * mm
+    chart_h = chart_w * (3.4 / 7.5)   # maintain aspect ratio
+
+    img1 = Image(line_buf, width=chart_w, height=chart_h)
+    img2 = Image(bar_buf,  width=chart_w, height=chart_h)
+    img3 = Image(pie_buf, width=chart_w, height=chart_h)
+    img4 = Image(scatter_buf, width=chart_w, height=chart_h)
+
+    chart_tbl = Table(
+        [[img1, img2], [Spacer(1, 0.5*cm), Spacer(1, 0.5*cm)], [img3, img4]],
+        colWidths=[chart_w + 3 * mm, chart_w + 3 * mm],
+    )
+    chart_tbl.setStyle(TableStyle([
+        ("ALIGN",         (0, 0), (-1, -1), "CENTER"),
+        ("VALIGN",        (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING",   (0, 0), (-1, -1), 2),
+        ("RIGHTPADDING",  (0, 0), (-1, -1), 2),
+        ("TOPPADDING",    (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    story.append(chart_tbl)
+
+    doc.build(story)
+
+    # ── Release chart buffers ──────────────────────────────────────
+    line_buf.close()
+    bar_buf.close()
+    pie_buf.close()
+    scatter_buf.close()
+    gc.collect()
+
+    pdf_bytes = out.getvalue()
+    out.close()
+    return pdf_bytes
+
+
+def generate_report`;
+
+const newContent = content.replace(regex, replacement);
+
+fs.writeFileSync('c:\\\\buisness_dashboard\\\\data-processing\\\\src\\\\modules\\\\report_generator.py', newContent);
+console.log('Successfully replaced compile_pdf');

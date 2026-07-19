@@ -1,0 +1,464 @@
+// InsightIQ — Prisma Schema
+// Prisma v7: datasource url is configured in prisma.config.ts (not here)
+// docs: https://pris.ly/d/config-datasource
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// AUTHENTICATION & USER MANAGEMENT
+// ============================================
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  fullName  String
+  role      Role     @default(USER)
+  isActive  Boolean  @default(true)
+  age       Int?
+  company   String?
+  apiCount  Int      @default(0)
+
+  datasets      Dataset[]
+  dashboards    Dashboard[]
+  auditLogs     AuditLog[]
+  refreshTokens RefreshToken[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+// ============================================
+// DATASET MANAGEMENT
+// ============================================
+
+model Dataset {
+  id             String        @id @default(cuid())
+  name           String
+  description    String?
+  fileName       String
+  fileSize       Int
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status         DatasetStatus @default(PENDING)
+  currentVersion Int           @default(1)
+
+  totalRows    Int?
+  cleanedRows  Int?
+  droppedRows  Int?
+  qualityScore Float?
+  dataProfileId String?
+  dataProfile  DataProfile?
+
+  salesData        SalesData[]
+  validationIssues ValidationIssue[]
+  auditLogs        AuditLog[]
+  versions         DatasetVersion[]
+  columnStats      ColumnStat[]
+  forecasts        Forecast[]
+  businessInsights BusinessInsight[]
+  correlations     CorrelationMatrix[]
+  dashboards       Dashboard[]
+  recommendations  Recommendation[]
+  timelineEvents   TimelineEvent[]
+
+  metadata    Json?
+  uploadedAt  DateTime  @default(now())
+  processedAt DateTime?
+  deletedAt   DateTime?
+
+  @@index([userId])
+  @@index([status])
+  @@index([deletedAt])
+  @@map("datasets")
+}
+
+enum DatasetStatus {
+  PENDING
+  VALIDATING
+  PROCESSING
+  CLEANING
+  PROFILING
+  COMPLETED
+  FAILED
+}
+
+model DataProfile {
+  id                 String  @id @default(cuid())
+  datasetId          String  @unique
+  dataset            Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  profileData        Json
+  missingValuesCount Int
+  duplicatesCount    Int
+  outliers           Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("data_profiles")
+}
+
+model ValidationIssue {
+  id        String   @id @default(cuid())
+  datasetId String
+  dataset   Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  issueType  String
+  severity   Severity
+  columnName String?
+  rowIndex   Int?
+  message    String
+
+  createdAt DateTime @default(now())
+
+  @@index([datasetId])
+  @@map("validation_issues")
+}
+
+enum Severity {
+  INFO
+  WARNING
+  ERROR
+}
+
+// ============================================
+// DATASET VERSIONING
+// ============================================
+
+model DatasetVersion {
+  id            String   @id @default(cuid())
+  datasetId     String
+  dataset       Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+  versionNumber Int
+  fileName      String
+  fileSize      Int
+  totalRows     Int?
+  cleanedRows   Int?
+  droppedRows   Int?
+  qualityScore  Float?
+  metrics       Json?
+  uploadedAt    DateTime @default(now())
+
+  @@unique([datasetId, versionNumber])
+  @@index([datasetId])
+  @@map("dataset_versions")
+}
+
+// ============================================
+// COLUMN-LEVEL PROFILING
+// ============================================
+
+model ColumnStat {
+  id          String  @id @default(cuid())
+  datasetId   String
+  dataset     Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  columnName  String
+  dtype       String
+  nullCount   Int     @default(0)
+  nullPct     Float   @default(0)
+  uniqueCount Int     @default(0)
+  uniquePct   Float   @default(0)
+
+  minVal       Float?
+  maxVal       Float?
+  meanVal      Float?
+  medianVal    Float?
+  stdDev       Float?
+  q1           Float?
+  q3           Float?
+  iqr          Float?
+  outlierCount Int?
+
+  topValues    Json?
+  sampleValues Json?
+
+  createdAt DateTime @default(now())
+
+  @@unique([datasetId, columnName])
+  @@index([datasetId])
+  @@map("column_stats")
+}
+
+// ============================================
+// SALES DATA & ANALYTICS
+// ============================================
+
+model SalesData {
+  id              String   @id @default(cuid())
+  datasetId       String
+  dataset         Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  date            DateTime
+  customerId      String
+  productCategory String
+  productName     String?
+  subCategory     String?
+  amount          Decimal  @db.Decimal(12, 2)
+  region          String
+  country         String?
+  city            String?
+  state           String?
+
+  quantity      Int?
+  discount      Decimal? @db.Decimal(5, 4)
+  profit        Decimal? @db.Decimal(12, 2)
+  shippingCost  Decimal? @db.Decimal(10, 2)
+  orderPriority String?
+
+  createdAt DateTime @default(now())
+
+  @@index([datasetId])
+  @@index([date])
+  @@index([productCategory])
+  @@index([region])
+  @@index([customerId])
+  @@map("sales_data")
+}
+
+// ============================================
+// FORECASTING
+// ============================================
+
+model Forecast {
+  id          String  @id @default(cuid())
+  datasetId   String
+  dataset     Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  horizon      Int
+  forecastData Json
+  trend        String?
+  mape         Float?
+  modelUsed    String?
+
+  generatedAt DateTime @default(now())
+
+  @@index([datasetId])
+  @@map("forecasts")
+}
+
+// ============================================
+// BUSINESS INSIGHTS
+// ============================================
+
+model BusinessInsight {
+  id          String      @id @default(cuid())
+  datasetId   String
+  dataset     Dataset     @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  insightType InsightType
+  data        Json
+  generatedAt DateTime    @default(now())
+
+  @@index([datasetId])
+  @@index([insightType])
+  @@map("business_insights")
+}
+
+enum InsightType {
+  TOP_PRODUCTS
+  BOTTOM_PRODUCTS
+  GROWTH_RATE
+  REGIONAL_PERF
+  CUSTOMER_SEGMENTS
+  PROFIT_MARGINS
+  DISCOUNT_IMPACT
+  SEASONAL_PATTERNS
+  ANOMALIES
+  ROOT_CAUSE
+  EXECUTIVE_SUMMARY
+}
+
+// ============================================
+// CORRELATION MATRIX
+// ============================================
+
+model CorrelationMatrix {
+  id          String  @id @default(cuid())
+  datasetId   String
+  dataset     Dataset @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  matrixData  Json
+  generatedAt DateTime @default(now())
+
+  @@index([datasetId])
+  @@map("correlation_matrices")
+}
+
+// ============================================
+// DASHBOARDS & VISUALIZATION
+// ============================================
+
+model Dashboard {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  datasetId   String?
+  dataset     Dataset? @relation(fields: [datasetId], references: [id], onDelete: SetNull)
+
+  isPublic  Boolean  @default(false)
+  widgets   Widget[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("dashboards")
+}
+
+model Widget {
+  id          String    @id @default(cuid())
+  dashboardId String
+  dashboard   Dashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
+
+  widgetType String
+  config     Json
+  position   Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([dashboardId])
+  @@map("dashboard_widgets")
+}
+
+// ============================================
+// AUDIT & LOGGING
+// ============================================
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  action     String
+  entityType String
+  entityId   String
+  datasetId  String?
+  dataset    Dataset? @relation(fields: [datasetId], references: [id], onDelete: SetNull)
+
+  changes   Json?
+  ipAddress String?
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([entityType])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ============================================
+// SYSTEM CONFIGURATION
+// ============================================
+
+model SystemConfig {
+  id          String  @id @default(cuid())
+  key         String  @unique
+  value       Json
+  description String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("system_configs")
+}
+
+// ============================================
+// DECISION INTELLIGENCE (RECOMMENDATIONS & TIMELINE)
+// ============================================
+
+model Recommendation {
+  id              String             @id @default(cuid())
+  datasetId       String
+  dataset         Dataset            @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  description     String
+  priority        PriorityLevel      @default(MEDIUM)
+  businessImpact  String?
+  revenueImpact   Decimal?           @db.Decimal(12, 2)
+  profitImpact    Decimal?           @db.Decimal(12, 2)
+  difficulty      ImplementationDiff @default(MEDIUM)
+  confidenceScore Float?
+  estimatedDays   Int?
+  
+  status          ActionStatus       @default(PENDING)
+  evidence        Json?
+
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([datasetId])
+  @@index([status])
+  @@map("recommendations")
+}
+
+model TimelineEvent {
+  id          String   @id @default(cuid())
+  datasetId   String
+  dataset     Dataset  @relation(fields: [datasetId], references: [id], onDelete: Cascade)
+
+  date        DateTime @default(now())
+  eventType   String
+  description String
+  impact      String?
+  status      String?
+
+  createdAt   DateTime @default(now())
+
+  @@index([datasetId])
+  @@index([date])
+  @@map("timeline_events")
+}
+
+enum PriorityLevel {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum ImplementationDiff {
+  HARD
+  MEDIUM
+  EASY
+}
+
+enum ActionStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  COMPLETED
+}

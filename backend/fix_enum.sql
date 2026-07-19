@@ -1,0 +1,2 @@
+ALTER TYPE "Role" ADD VALUE 'USER';
+UPDATE users SET role = 'USER';
