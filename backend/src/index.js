@@ -21,17 +21,6 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
  * ============================================
  */
 
-// Security middleware
-app.use(helmet());
-
-// Rate Limiting
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 200, // Limit each IP to 200 requests per windowMs
-  message: 'Too many requests from this IP, please try again after 15 minutes'
-});
-app.use('/api/', limiter);
-
 // CORS configuration — explicitly allow production frontend + local dev
 const allowedOrigins = [
   'https://insight-iq-lac.vercel.app',
@@ -56,6 +45,19 @@ const corsOptions = {
 // This prevents Express returning 405 on OPTIONS /api/v1/auth/login etc.
 app.options('*', cors(corsOptions));
 app.use(cors(corsOptions));
+
+// Security middleware
+app.use(helmet());
+
+// Rate Limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 200, // Limit each IP to 200 requests per windowMs
+  message: 'Too many requests from this IP, please try again after 15 minutes'
+});
+app.use('/api/', limiter);
+
+
 
 // Body parsing middleware
 app.use(express.json({ limit: '10mb' }));
