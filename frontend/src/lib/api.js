@@ -3,7 +3,7 @@ import toast from 'react-hot-toast';
 
 const BASE_URL =
   import.meta.env.VITE_API_URL ||
-  'https://insightiq-backend-361i.onrender.com';
+  'https://insightiq-backend-36l1.onrender.com';
 
 const api = axios.create({
   baseURL: BASE_URL,
