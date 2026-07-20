@@ -21,20 +21,31 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
  * ============================================
  */
 
-// CORS configuration — explicitly handle Vercel and local dev with credentials
-const corsOptions = {
-  origin: [
+// Native CORS & Preflight Handling Middleware
+app.use((req, res, next) => {
+  const allowedOrigins = [
     'https://insight-iq-lac.vercel.app',
     'http://localhost:5173'
-  ],
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
-};
+  ];
+  const origin = req.headers.origin;
 
-// Handle preflight OPTIONS requests globally
-app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
+  if (allowedOrigins.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', 'https://insight-iq-lac.vercel.app');
+  }
+
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+
+  // Immediately respond to browser OPTIONS preflight requests with 200 OK
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+
+  next();
+});
 
 // Security middleware
 app.use(helmet());
