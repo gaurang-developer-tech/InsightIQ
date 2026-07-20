@@ -315,7 +315,7 @@ const generateReport = async (req, res, next) => {
     const companyName = user?.company || DEMO_COMPANY_NAME;
     const fileName = dataset?.fileName || 'Unknown File';
 
-    const pythonUrl = process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
+    const pythonUrl = process.env.PYTHON_SERVICE_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : '');
     const qs = new URLSearchParams({
       datasetId,
       datasetName: datasetName || 'Sales Dataset',

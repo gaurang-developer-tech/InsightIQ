@@ -2,7 +2,7 @@ const prisma = require('../utils/prisma');
 const logger = require('../config/logger');
 const axios = require('axios');
 
-const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
+const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : '');
 
 /**
  * ANALYTICS SERVICE

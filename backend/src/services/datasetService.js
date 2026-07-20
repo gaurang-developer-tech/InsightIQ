@@ -6,7 +6,7 @@ const FormData = require('form-data');
 const { NotFoundError, AppError } = require('../utils/errors');
 const logger = require('../config/logger');
 
-const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
+const PYTHON_SERVICE_URL = process.env.PYTHON_SERVICE_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:8000' : '');
 
 /**
  * DATASET SERVICE
