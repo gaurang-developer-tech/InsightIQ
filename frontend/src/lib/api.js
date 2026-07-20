@@ -3,12 +3,13 @@ import toast from 'react-hot-toast';
 
 const BASE_URL =
   import.meta.env.VITE_API_URL ||
-  'https://insightiq-backend-36ll.onrender.com';
+  'https://insightiq-backend-361i.onrender.com';
 
 const api = axios.create({
   baseURL: BASE_URL,
   timeout: 120000,
   headers: { 'Content-Type': 'application/json' },
+  withCredentials: true,
 });
 
 // Simple in-memory cache for GET requests (TTL: 60 seconds)
