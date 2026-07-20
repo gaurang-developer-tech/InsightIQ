@@ -21,20 +21,23 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
  * ============================================
  */
 
-// MUST BE FIRST MIDDLEWARE
-app.use(cors({
-  origin: [
-    'https://insight-iq-lac.vercel.app',
-    'http://localhost:5173',
-    'http://localhost:3000'
-  ],
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || origin.endsWith('.vercel.app') || origin.includes('localhost')) {
+      return callback(null, true);
+    }
+    return callback(new Error('Not allowed by CORS'));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin']
-}));
+};
+
+// MUST BE FIRST MIDDLEWARE
+app.use(cors(corsOptions));
 
 // Explicitly respond 200 OK to all preflight OPTIONS requests across all paths
-app.options('*', cors());
+app.options('*', cors(corsOptions));
 
 // Health check route for production verification
 app.get('/api/v1/health', (req, res) => {
