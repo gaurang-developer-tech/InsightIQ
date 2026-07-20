@@ -21,32 +21,20 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
  * ============================================
  */
 
-// Custom Native CORS & Preflight Middleware
-app.use((req, res, next) => {
-  const allowedOrigins = [
+// MUST BE FIRST MIDDLEWARE
+app.use(cors({
+  origin: [
     'https://insight-iq-lac.vercel.app',
     'http://localhost:5173',
     'http://localhost:3000'
-  ];
-  const origin = req.headers.origin;
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin']
+}));
 
-  if (allowedOrigins.includes(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-  } else {
-    res.setHeader('Access-Control-Allow-Origin', 'https://insight-iq-lac.vercel.app');
-  }
-
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
-
-  // Instantly intercept and resolve browser preflight OPTIONS requests
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
-  }
-
-  next();
-});
+// Explicitly respond 200 OK to all preflight OPTIONS requests across all paths
+app.options('*', cors());
 
 // Health check route for production verification
 app.get('/api/v1/health', (req, res) => {
