@@ -21,11 +21,12 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
  * ============================================
  */
 
-// Native CORS & Preflight Handling Middleware
+// Custom Native CORS & Preflight Middleware
 app.use((req, res, next) => {
   const allowedOrigins = [
     'https://insight-iq-lac.vercel.app',
-    'http://localhost:5173'
+    'http://localhost:5173',
+    'http://localhost:3000'
   ];
   const origin = req.headers.origin;
 
@@ -35,16 +36,21 @@ app.use((req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', 'https://insight-iq-lac.vercel.app');
   }
 
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
   res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
 
-  // Immediately respond to browser OPTIONS preflight requests with 200 OK
+  // Instantly intercept and resolve browser preflight OPTIONS requests
   if (req.method === 'OPTIONS') {
-    return res.sendStatus(200);
+    return res.status(200).end();
   }
 
   next();
+});
+
+// Health check route for production verification
+app.get('/api/v1/health', (req, res) => {
+  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
 // Security middleware
