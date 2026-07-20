@@ -21,16 +21,20 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
  * ============================================
  */
 
-// CORS configuration — universally permissive for production testing
+// CORS configuration — explicitly handle Vercel and local dev with credentials
 const corsOptions = {
-  origin: '*',
+  origin: [
+    'https://insight-iq-lac.vercel.app',
+    'http://localhost:5173'
+  ],
+  credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
 };
 
 // Handle preflight OPTIONS requests globally
-app.options('*', cors(corsOptions));
 app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 // Security middleware
 app.use(helmet());
