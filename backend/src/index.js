@@ -21,28 +21,14 @@ const NODE_ENV = process.env.NODE_ENV || 'development';
  * ============================================
  */
 
-// CORS configuration — explicitly allow production frontend + local dev
-const allowedOrigins = [
-  'https://insight-iq-lac.vercel.app',
-  'http://localhost:5173',
-  'http://localhost:3000',
-];
+// CORS configuration — universally permissive for production testing
 const corsOptions = {
-  origin: (origin, callback) => {
-    // Allow requests with no origin (Render health checks, curl, etc.)
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error(`CORS policy: origin '${origin}' is not allowed`));
-    }
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
 };
 
-// Handle preflight OPTIONS requests FIRST — before any route registration
-// This prevents Express returning 405 on OPTIONS /api/v1/auth/login etc.
+// Handle preflight OPTIONS requests globally
 app.options('*', cors(corsOptions));
 app.use(cors(corsOptions));
 
