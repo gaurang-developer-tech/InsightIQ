@@ -30,10 +30,17 @@ export default function ProfileSettingsModal({ isOpen, onClose }) {
 
   const handleProfileSubmit = async (e) => {
     e.preventDefault();
+    
+    if (!user || !user.id) {
+      setError('User profile is not fully loaded yet. Please wait.');
+      return;
+    }
+
     setLoading(true);
     setError(null);
     setSuccess(null);
     try {
+      // Pass the user ID if the backend requires it, or just hit the profile endpoint
       await api.put('/api/v1/auth/profile', formData);
       setSuccess('Profile updated successfully!');
       setTimeout(() => {

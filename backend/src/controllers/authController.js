@@ -152,7 +152,8 @@ const verifyPassword = async (req, res, next) => {
 const updateProfile = async (req, res, next) => {
   try {
     const { fullName, email, password, age, company } = req.body;
-    const user = await authService.updateProfile(req.user.id, { fullName, email, password, age, company });
+    const userId = req.userId || (req.user && req.user.id);
+    const user = await authService.updateProfile(userId, { fullName, email, password, age, company });
     res.json({ success: true, data: { user } });
   } catch (error) {
     next(error);
