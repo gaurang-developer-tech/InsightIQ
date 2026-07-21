@@ -26,7 +26,7 @@ CANONICAL_COLUMNS = {
     "customer_id": ["customer id", "customer_id", "customerid", "cust id",
                     "cust_id", "client id", "client_id"],
     "product_category": ["category", "product category", "product_category",
-                         "main category", "segment", "product group"],
+                         "main category", "segment", "product group", "product_id", "item_name", "type"],
     "product_name": ["product name", "product_name", "productname", "item name",
                      "item", "product", "description"],
     "sub_category": ["sub-category", "sub category", "subcategory", "sub_category",

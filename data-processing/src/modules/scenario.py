@@ -30,15 +30,15 @@ def simulate_scenario(df: pd.DataFrame, params: Dict[str, Any]) -> Dict[str, Any
          return {"error": "Insufficient data for 90-day baseline simulation."}
          
     # Current Aggregates
-    base_revenue = baseline_df["amount"].sum()
-    base_profit = baseline_df["profit"].sum()
-    base_qty = baseline_df["quantity"].sum()
+    base_revenue = baseline_df["amount"].sum() if "amount" in baseline_df.columns else 0.0
+    base_profit = baseline_df["profit"].sum() if "profit" in baseline_df.columns else 0.0
+    base_qty = baseline_df["quantity"].sum() if "quantity" in baseline_df.columns else 0.0
     
     # Default to 0 if no profit available
     if pd.isna(base_profit):
-         base_profit = 0
+         base_profit = 0.0
          
-    base_margin = (base_profit / base_revenue * 100) if base_revenue > 0 else 0
+    base_margin = (base_profit / base_revenue * 100) if base_revenue > 0 else 0.0
     
     # 2. Extract Scenario Parameters
     price_adj = params.get("price_adjustment_pct", 0.0) / 100.0

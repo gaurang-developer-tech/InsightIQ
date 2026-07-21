@@ -56,7 +56,11 @@ export default function SalesAnalytics() {
 
         {/* Discount Impact Analysis */}
         <ChartCard title="Discount Impact on Profitability" insight={dInsight} index={1}>
-          {discountData?.buckets ? (
+          {!appliedFilters.datasetId ? (
+            <div className="flex items-center justify-center h-full text-slate-500 text-sm">
+              Select a dataset to view discount impact analysis.
+            </div>
+          ) : discountData?.buckets && discountData.buckets.length > 0 ? (
             <ResponsiveContainer width="99%" height={300}>
               <BarChart data={discountData.buckets} layout="vertical" margin={{ top: 10, right: 10, left: 20, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" horizontal={false} />
@@ -67,8 +71,8 @@ export default function SalesAnalytics() {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <div className="flex items-center justify-center h-full text-slate-500 text-sm">
-              Select a dataset to view discount impact analysis.
+            <div className="flex items-center justify-center h-full text-slate-500 text-sm font-medium">
+              No discount data available in this dataset.
             </div>
           )}
         </ChartCard>
