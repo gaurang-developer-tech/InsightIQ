@@ -376,7 +376,9 @@ async def generate_report_endpoint(
         logger.exception("PDF generation failed")
         raise HTTPException(status_code=500, detail=f"PDF generation failed: {exc}")
 
-    filename = f"insightiq_report_{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
+    from zoneinfo import ZoneInfo
+    ist_time_str = datetime.now(ZoneInfo("Asia/Kolkata")).strftime('%Y%m%d_%H%M%S')
+    filename = f"insightiq_report_{ist_time_str}.pdf"
     return StreamingResponse(
         io.BytesIO(pdf_bytes),
         media_type="application/pdf",

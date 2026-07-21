@@ -159,7 +159,12 @@ def preprocess(df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, str], List[Dic
         df["product_category"] = "General"
     if "customer_id" not in df.columns:
         df["customer_id"] = "UNKNOWN_CUST"
-
+        
+    if "profit" not in df.columns:
+        # Assuming a default 15% margin if profit is completely missing
+        df["profit"] = df["amount"] * 0.15
+    if "discount" not in df.columns:
+        df["discount"] = 0.0
     # Keep only the canonical columns that exist
     keep_cols = [c for c in CANONICAL_COLUMNS.keys() if c in df.columns]
     df = df[keep_cols].copy()

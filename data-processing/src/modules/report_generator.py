@@ -471,7 +471,9 @@ def _draw_footer(c: rl_canvas.Canvas, doc: BaseDocTemplate) -> None:
     c.saveState()
     c.setFillColor(SLATE_500)
     c.setFont("Helvetica", 7)
-    c.drawString(MARGIN, 0.6 * cm, f"InsightIQ Enterprise Decision Report  •  Confidential  •  Generated {datetime.now().strftime('%d %B %Y %H:%M')}")
+    from zoneinfo import ZoneInfo
+    ist_time = datetime.now(ZoneInfo("Asia/Kolkata")).strftime('%d %B %Y %H:%M')
+    c.drawString(MARGIN, 0.6 * cm, f"InsightIQ Enterprise Decision Report  •  Confidential  •  Generated {ist_time}")
     c.drawRightString(PAGE_W - MARGIN, 0.6 * cm, f"Page {doc.page} of 2")
     c.restoreState()
 
@@ -607,10 +609,11 @@ def compile_pdf(analysis: Dict[str, Any], df: pd.DataFrame, chart_bufs: List[Opt
     company_name = pandas_metadata.get("company_name", "")
     comp_display = f"{company_name}" if company_name else "N/A"
     
+    actual_source = pandas_metadata.get("file_name") or dataset_name
     meta_data = [
        [Paragraph("<b>Enterprise Intelligence Report</b>", st["report_title"]), ""],
        [Paragraph(f"<b>Generated For:</b> {user_name} | <b>Company:</b> {comp_display}", st["meta_text"]),
-        Paragraph(f"<b>Source Data:</b> {dataset_name}", st["meta_text"])],
+        Paragraph(f"<b>Source Data:</b> {actual_source}", st["meta_text"])],
        [Paragraph(f"<b>Date Range Analyzed:</b> {pandas_metadata.get('date_range', 'N/A')}", st["meta_text"]),
         Paragraph(f"<b>Volume:</b> {pandas_metadata.get('total_rows', 0):,} processed rows.", st["meta_text"])]
     ]
@@ -768,6 +771,7 @@ def generate_report(df: pd.DataFrame, dataset_name: str = "Data Report", user_na
         "dataset_name": dataset_name,
         "user_name": user_name,
         "company_name": company_name,
+        "file_name": file_name,
     }
     
     req_cols = ["amount", "profit", "discount", "product_category"]
