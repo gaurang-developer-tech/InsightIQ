@@ -8,6 +8,7 @@ import {
 import toast from 'react-hot-toast';
 import Layout from '../components/layout/Layout';
 import { useFilters } from '../contexts/FilterContext';
+import { useDatasets } from '../hooks/useAnalytics';
 import api from '../lib/api';
 
 // ─── Download Button Component ────────────────────────────────────────────────
@@ -33,7 +34,7 @@ function DownloadReportButton({ datasetId, datasetName }) {
             datasetName: datasetName || 'Sales Dataset',
           },
           responseType: 'blob',
-          timeout: 120_000, // 2-min timeout — PDF gen can take time
+          timeout: 150_000, // 2.5-min timeout to tolerate Render cold starts
         }
       );
 
@@ -73,14 +74,24 @@ function DownloadReportButton({ datasetId, datasetName }) {
       setStatus('idle');
 
       let msg = 'Failed to generate report.';
-      if (err.response?.status === 404) {
+      if (err.response?.data instanceof Blob) {
+        try {
+          const text = await err.response.data.text();
+          const parsed = JSON.parse(text);
+          if (parsed?.message) msg = parsed.message;
+        } catch {
+          // fallback below
+        }
+      } else if (err.response?.data?.message) {
+        msg = err.response.data.message;
+      } else if (err.response?.status === 404) {
         msg = 'Dataset not found. Please select a valid dataset.';
       } else if (err.response?.status === 422) {
         msg = 'No dataset selected. Choose one from the top bar.';
       } else if (err.code === 'ERR_NETWORK' || err.code === 'ECONNREFUSED') {
         msg = 'Cannot reach the AI engine. Make sure the Python service is running.';
-      } else if (err.message) {
-        msg = err.message;
+      } else if (err.friendlyMessage || err.message) {
+        msg = err.friendlyMessage || err.message;
       }
 
       toast.error(msg, {
@@ -159,7 +170,7 @@ function DownloadReportButton({ datasetId, datasetName }) {
 }
 
 // ─── Report Metadata Banner ───────────────────────────────────────────────────
-function ReportBanner({ datasetId }) {
+function ReportBanner({ datasetId, datasetName }) {
   const features = [
     { icon: BarChart3,  label: 'Revenue & Profit Charts' },
     { icon: Sparkles,   label: 'AI Anomaly Detection'    },
@@ -205,7 +216,7 @@ function ReportBanner({ datasetId }) {
               </span>
             ))}
           </div>
-          <DownloadReportButton datasetId={datasetId} />
+          <DownloadReportButton datasetId={datasetId} datasetName={datasetName} />
         </div>
       </div>
 
@@ -223,18 +234,20 @@ function ReportBanner({ datasetId }) {
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function ExecutiveStory() {
   const { appliedFilters } = useFilters();
+  const { data: datasetsData } = useDatasets();
   const datasetId = appliedFilters.datasetId;
+  const selectedDataset = (datasetsData?.datasets || []).find((d) => d.id === datasetId);
 
-  const [insights, setInsights] = useState(null);
-  const [loading,  setLoading]  = useState(false);
+  const [insightsResponse, setInsightsResponse] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!datasetId) return;
     setLoading(true);
-    setInsights(null);
+    setInsightsResponse(null);
     api
       .get(`/api/v1/insights/${datasetId}`)
-      .then((res) => setInsights(res.data.data))
+      .then((res) => setInsightsResponse(res.data.data))
       .catch(() => {}) // global handler in api.js already toasts errors
       .finally(() => setLoading(false));
   }, [datasetId]);
@@ -259,7 +272,7 @@ export default function ExecutiveStory() {
     return (
       <Layout title="Executive Narrative" subtitle="A generated story of your business performance">
         <div className="max-w-4xl mx-auto space-y-8 pb-16">
-          <ReportBanner datasetId={datasetId} />
+          <ReportBanner datasetId={datasetId} datasetName={selectedDataset?.name} />
           <div className="flex flex-col items-center justify-center h-[50vh] text-slate-500 gap-3">
             <div className="w-8 h-8 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
             <p className="text-sm">Synthesizing business narrative…</p>
@@ -269,16 +282,17 @@ export default function ExecutiveStory() {
     );
   }
 
-  const executiveSummary = insights?.EXECUTIVE_SUMMARY?.data || {};
-  const growth           = insights?.GROWTH_RATE?.data        || {};
-  const rootCause        = insights?.ROOT_CAUSE?.data          || {};
+  const insightsMap      = insightsResponse?.insights || {};
+  const executiveSummary = insightsMap.EXECUTIVE_SUMMARY?.data || {};
+  const growth           = insightsMap.GROWTH_RATE?.data        || {};
+  const rootCause        = insightsMap.ROOT_CAUSE?.data          || {};
 
   return (
     <Layout title="Executive Narrative" subtitle="A generated story of your business performance">
       <div className="max-w-4xl mx-auto space-y-12 pb-16">
 
         {/* ── Download Banner ─────────────────────────────────────── */}
-        <ReportBanner datasetId={datasetId} />
+        <ReportBanner datasetId={datasetId} datasetName={selectedDataset?.name} />
 
         {/* ── Step 1: Overall Revenue Performance ─────────────────── */}
         <motion.div

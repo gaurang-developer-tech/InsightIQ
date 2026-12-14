@@ -274,8 +274,8 @@ async def scenario_endpoint(body: ScenarioRequest):
     
     try:
         engine = _get_db_engine()
-        query = text(f'SELECT * FROM sales_data WHERE "datasetId" = \'{body.datasetId}\'')
-        df = pd.read_sql(query, engine)
+        query = text('SELECT * FROM sales_data WHERE "datasetId" = :datasetId')
+        df = pd.read_sql(query, engine, params={"datasetId": body.datasetId})
         
         if len(df) == 0:
             raise HTTPException(status_code=404, detail="Dataset not found or empty.")
@@ -342,8 +342,8 @@ async def generate_report_endpoint(
         try:
             from .modules.nlp import _get_db_engine
             engine = _get_db_engine()
-            query  = text(f'SELECT * FROM sales_data WHERE "datasetId" = \'{datasetId}\'')
-            df     = pd.read_sql(query, engine)
+            query  = text('SELECT * FROM sales_data WHERE "datasetId" = :datasetId')
+            df     = pd.read_sql(query, engine, params={"datasetId": datasetId})
             if df.empty:
                 raise HTTPException(status_code=404,
                                     detail="Dataset not found or contains no rows.")

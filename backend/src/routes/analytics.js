@@ -125,6 +125,6 @@ router.post('/scenario', authenticate, requireApiLimit, analyticsController.runS
  * @query datasetName - Friendly name for the report header
  * @returns PDF binary stream (application/pdf)
  */
-router.post('/report', authenticate, requireApiLimit, analyticsController.generateReport);
+router.post('/report', authenticate, analyticsController.generateReport);
 
 module.exports = router;

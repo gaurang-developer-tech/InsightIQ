@@ -86,7 +86,7 @@ app.use(helmet());
 // Rate Limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 500, // Allow parallel dashboard page requests without false positives
+  max: 1000, // Allow parallel dashboard requests and shared demo usage without 429s
   skip: (req) => req.path === '/v1/health',
   standardHeaders: true,
   legacyHeaders: false,

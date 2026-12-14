@@ -30,13 +30,13 @@ export default function Executive() {
       
       {/* KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 mb-6">
-        <KPICard label="Revenue" value={kpi?.totalRevenue} variant="revenue" trend={5.2} index={0} />
-        <KPICard label="Profit" value={kpi?.totalProfit} variant="profit" trend={2.8} index={1} />
-        <KPICard label="Orders" value={kpi?.totalOrders} format="number" variant="orders" trend={-1.2} index={2} />
+        <KPICard label="Revenue" value={kpi?.totalRevenue} variant="revenue" trend={kpi?.revenueTrend} index={0} />
+        <KPICard label="Profit" value={kpi?.totalProfit} variant="profit" trend={kpi?.profitTrend} index={1} />
+        <KPICard label="Orders" value={kpi?.totalOrders} format="number" variant="orders" trend={kpi?.ordersTrend} index={2} />
         <KPICard label="Margin" value={kpi?.profitMarginPct} format="percent" variant="margin" index={3} />
         <KPICard label="AOV" value={kpi?.avgOrderValue} variant="aov" index={4} />
         <KPICard label="Customers" value={kpi?.uniqueCustomers} format="number" variant="customers" index={5} />
-        <KPICard label="Growth (MoM)" value={kpi?.growth || 5.2} format="percent" variant="growth" index={6} />
+        <KPICard label="Growth (MoM)" value={kpi?.growth ?? 0} format="percent" variant="growth" index={6} />
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">

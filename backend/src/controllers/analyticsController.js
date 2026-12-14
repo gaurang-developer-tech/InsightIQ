@@ -1,4 +1,5 @@
 const analyticsService = require('../services/analyticsService');
+const datasetService = require('../services/datasetService');
 const { validate, analyticsFilterSchema, forecastQuerySchema } = require('../utils/validators');
 const logger = require('../config/logger');
 const prisma = require('../utils/prisma');
@@ -308,46 +309,72 @@ const generateReport = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'datasetId is required' });
     }
 
+    // Verify ownership & load dataset metadata
+    const dataset = await datasetService.getDataset(datasetId, req.userId);
     const user = await prisma.user.findUnique({ where: { id: req.userId } });
-    const dataset = await prisma.dataset.findUnique({ where: { id: datasetId } });
 
-    const DEMO_USER_NAME = 'Gaurang Ranjan Singh';
-    const DEMO_COMPANY_NAME = 'CSIR-CMERI'; // Quick config: swap to 'IIT Indore' if needed
+    const userName = user?.fullName || 'InsightIQ Analyst';
+    const companyName = user?.company || 'InsightIQ Enterprise';
+    const fileName = dataset?.fileName || 'dataset.csv';
+    const resolvedDatasetName =
+      datasetName && datasetName !== 'Sales Dataset'
+        ? datasetName
+        : dataset?.name || 'Sales Dataset';
 
-    const userName = user?.fullName || DEMO_USER_NAME;
-    const companyName = user?.company || DEMO_COMPANY_NAME;
-    const fileName = dataset?.fileName || 'Unknown File';
-
-    // Grab the URL from the environment, or default to localhost for development
     const rawPythonUrl = process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
-
-    // Strip any accidental trailing slashes to prevent broken paths like .com//api
     const pythonUrl = rawPythonUrl.replace(/\/$/, '');
     const qs = new URLSearchParams({
       datasetId,
-      datasetName: datasetName || 'Sales Dataset',
+      datasetName: resolvedDatasetName,
       userName,
       companyName,
-      fileName
+      fileName,
     }).toString();
 
-    // Proxy request to Python microservice
     const fetch = (await import('node-fetch')).default;
-    const pyRes = await fetch(`${pythonUrl}/generate-report?${qs}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-    });
+
+    // Retry transient 502/503/504/network errors to tolerate Render cold starts
+    let pyRes = null;
+    let lastError = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        pyRes = await fetch(`${pythonUrl}/generate-report?${qs}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(90000),
+        });
+        if (pyRes.ok || ![502, 503, 504].includes(pyRes.status)) {
+          break;
+        }
+        lastError = new Error(`Python service returned HTTP ${pyRes.status}`);
+      } catch (err) {
+        lastError = err;
+      }
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+      }
+    }
+
+    if (!pyRes) {
+      logger.error('Python report generation unreachable:', lastError?.message);
+      return res.status(503).json({
+        success: false,
+        message: 'Report engine is waking up or temporarily unavailable. Please try again in a few seconds.',
+      });
+    }
 
     if (!pyRes.ok) {
       const errText = await pyRes.text();
       logger.error('Python report generation failed:', errText);
-      return res.status(pyRes.status).json({
+      const safeStatus = pyRes.status === 429 ? 503 : pyRes.status;
+      return res.status(safeStatus).json({
         success: false,
-        message: `Report generation failed: ${errText}`,
+        message: `Report generation failed: ${errText.slice(0, 300)}`,
       });
     }
 
-    const contentDisposition = pyRes.headers.get('content-disposition') ||
+    const contentDisposition =
+      pyRes.headers.get('content-disposition') ||
       'attachment; filename="insightiq_report.pdf"';
 
     res.setHeader('Content-Type', 'application/pdf');

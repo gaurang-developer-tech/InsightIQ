@@ -45,13 +45,18 @@ const buildSalesWhere = (filters = {}) => {
   return where;
 };
 
+const pctDelta = (curr, prev) => {
+  if (prev == null || prev === 0 || curr == null) return null;
+  return parseFloat((((curr - prev) / Math.abs(prev)) * 100).toFixed(2));
+};
+
 /**
  * GET /api/v1/analytics/kpi
  */
 const getKPIMetrics = async (filters = {}) => {
   const where = buildSalesWhere(filters);
 
-  const [aggregate, orderCount, uniqueCustomers, uniqueRegions] = await Promise.all([
+  const [aggregate, orderCount, uniqueCustomers, uniqueRegions, monthly, yearly] = await Promise.all([
     prisma.salesData.aggregate({
       _sum: { amount: true, profit: true },
       _avg: { amount: true },
@@ -60,12 +65,46 @@ const getKPIMetrics = async (filters = {}) => {
     prisma.salesData.count({ where }),
     prisma.salesData.groupBy({ by: ['customerId'], where }).then((r) => r.length),
     prisma.salesData.groupBy({ by: ['region'], where }).then((r) => r.length),
+    getRevenueTrends({ ...filters, granularity: 'monthly' }),
+    getRevenueTrends({ ...filters, granularity: 'yearly' }),
   ]);
 
   const totalRevenue = parseFloat(aggregate._sum.amount || 0);
   const totalProfit = parseFloat(aggregate._sum.profit || 0);
   const avgOrderValue = parseFloat(aggregate._avg.amount || 0);
   const profitMarginPct = totalRevenue > 0 ? (totalProfit / totalRevenue) * 100 : 0;
+
+  const momDeltas = [];
+  for (let i = 1; i < monthly.length; i++) {
+    const prev = monthly[i - 1].revenue;
+    if (prev > 0) {
+      momDeltas.push(((monthly[i].revenue - prev) / prev) * 100);
+    }
+  }
+  const avgMomGrowthPct =
+    momDeltas.length > 0
+      ? parseFloat((momDeltas.reduce((a, b) => a + b, 0) / momDeltas.length).toFixed(2))
+      : 0;
+
+  const yoyDeltas = [];
+  for (let i = 1; i < yearly.length; i++) {
+    const prev = yearly[i - 1].revenue;
+    if (prev > 0) {
+      yoyDeltas.push(((yearly[i].revenue - prev) / prev) * 100);
+    }
+  }
+  const avgYoyGrowthPct =
+    yoyDeltas.length > 0
+      ? parseFloat((yoyDeltas.reduce((a, b) => a + b, 0) / yoyDeltas.length).toFixed(2))
+      : 0;
+
+  const latest = monthly.length >= 2 ? monthly[monthly.length - 1] : null;
+  const previous = monthly.length >= 2 ? monthly[monthly.length - 2] : null;
+
+  const latestMomGrowthPct = latest && previous ? pctDelta(latest.revenue, previous.revenue) : 0;
+  const revenueTrend = latest && previous ? pctDelta(latest.revenue, previous.revenue) : null;
+  const profitTrend = latest && previous ? pctDelta(latest.profit, previous.profit) : null;
+  const ordersTrend = latest && previous ? pctDelta(latest.orders, previous.orders) : null;
 
   return {
     totalRevenue,
@@ -75,6 +114,13 @@ const getKPIMetrics = async (filters = {}) => {
     uniqueCustomers,
     uniqueRegions,
     profitMarginPct: parseFloat(profitMarginPct.toFixed(2)),
+    growth: avgMomGrowthPct,
+    avgMomGrowthPct,
+    latestMomGrowthPct,
+    avgYoyGrowthPct,
+    revenueTrend,
+    profitTrend,
+    ordersTrend,
   };
 };
 
