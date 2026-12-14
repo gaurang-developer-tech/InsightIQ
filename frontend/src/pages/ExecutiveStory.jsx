@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Layout from '../components/layout/Layout';
+import EvidenceLog from '../components/ui/EvidenceLog';
 import { useFilters } from '../contexts/FilterContext';
 import { useDatasets } from '../hooks/useAnalytics';
 import api from '../lib/api';
@@ -397,15 +398,7 @@ export default function ExecutiveStory() {
                   </div>
                   <p className="text-lg text-white font-medium mb-3">{rec.description}</p>
                   {rec.evidence && (
-                    <div className="p-3 bg-slate-800 rounded text-sm border-l-4 border-slate-600">
-                      <span className="text-slate-400 font-semibold uppercase text-xs block mb-1">Evidence</span>
-                      <code className="text-slate-300 bg-slate-950 px-2 py-1 rounded">
-                        {JSON.stringify(rec.evidence)
-                          .replace(/["{}\[\]]/g, '')
-                          .replace(/:/g, ': ')
-                          .replace(/,/g, '  ·  ')}
-                      </code>
-                    </div>
+                    <EvidenceLog evidence={rec.evidence} title="Supporting Evidence" compact />
                   )}
                 </div>
               </div>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, X, Clock, AlertOctagon, TrendingUp, DollarSign, Activity } from 'lucide-react';
 import Layout from '../components/layout/Layout';
+import EvidenceLog from '../components/ui/EvidenceLog';
 import { useFilters } from '../contexts/FilterContext';
 import api from '../lib/api';
 
@@ -109,11 +110,8 @@ export default function ActionCenter() {
                   </div>
                   
                   {action.evidence && (
-                    <div className="mt-6 ml-2 pt-4 border-t border-slate-800">
-                      <p className="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2">AI Evidence Log</p>
-                      <pre className="text-xs text-slate-400 bg-slate-950 p-3 rounded-lg overflow-x-auto border border-slate-800/50">
-                        {JSON.stringify(action.evidence, null, 2)}
-                      </pre>
+                    <div className="ml-2">
+                      <EvidenceLog evidence={action.evidence} title="AI Evidence Log" />
                     </div>
                   )}
                 </motion.div>
