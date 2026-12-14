@@ -4,6 +4,7 @@ import { useDatasets } from '../hooks/useAnalytics';
 import { Trash2, Database, AlertCircle, CheckCircle, Clock } from 'lucide-react';
 import api from '../lib/api';
 import toast from 'react-hot-toast';
+import SampleDatasetsPanel from '../components/SampleDatasetsPanel';
 
 export default function DataManagement() {
   const { data, loading, refetch } = useDatasets();
@@ -128,6 +129,8 @@ export default function DataManagement() {
             </table>
           </div>
         </div>
+
+        <SampleDatasetsPanel />
       </div>
     </Layout>
   );

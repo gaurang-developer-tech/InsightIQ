@@ -1,0 +1,131 @@
+Order Date,Customer ID,Category,Sub-Category,Product Name,Region,Country,State,City,Sales,Profit,Quantity,Discount,Shipping Cost,Order Priority
+2026-03-21,CMP-5050,Furniture,Desks,Executive Standing Desk,East,United States,New York,New York City,2828.83,614.89,10,0.05,54,Low
+2025-12-10,CMP-5051,Office Supplies,Storage,Modular Desk Organizer,South,United States,North Carolina,Charlotte,178.56,-48.77,4,0.55,28.8,Medium
+2026-03-30,CMP-5052,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Minnesota,Minneapolis,192.92,28.31,3,0.15,24.6,Critical
+2026-07-18,CMP-5053,Office Supplies,Storage,Modular Desk Organizer,West,United States,California,San Francisco,391.22,23.14,7,0.2,41.4,Low
+2026-07-29,CMP-5054,Technology,Displays,34-inch Curved Monitor,West,United States,California,San Francisco,442.38,-24,1,0.3,16.2,Medium
+2026-02-12,CMP-5055,Furniture,Desks,Executive Standing Desk,East,United States,Massachusetts,Boston,1385.75,320.29,4,0.05,28.8,Medium
+2026-09-14,CMP-5056,Office Supplies,Storage,Modular Desk Organizer,South,United States,Tennessee,Nashville,217.39,-6.42,4,0.3,28.8,Critical
+2026-10-13,CMP-5057,Technology,Laptops,UltraBook Pro 14,Central,United States,Ohio,Columbus,1807.62,-282.68,4,0.4,28.8,High
+2026-05-20,CMP-5058,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Texas,Dallas,421.64,-122.96,9,0.55,49.8,Critical
+2026-02-15,CMP-5059,Technology,Laptops,UltraBook Pro 14,South,United States,Georgia,Atlanta,3099.63,851.94,7,0,41.4,Critical
+2026-09-17,CMP-5060,Technology,Displays,34-inch Curved Monitor,Central,United States,Ohio,Columbus,3223.35,603.69,6,0.1,37.2,Medium
+2026-04-06,CMP-5061,Technology,Displays,34-inch Curved Monitor,Central,United States,Illinois,Chicago,523.47,156.55,1,0,16.2,High
+2026-07-28,CMP-5062,Technology,Laptops,UltraBook Pro 14,South,United States,Florida,Miami,949.3,118.7,2,0.15,20.4,Critical
+2026-02-13,CMP-5063,Office Supplies,Storage,Modular Desk Organizer,South,United States,Florida,Miami,113.59,9.3,2,0.2,20.4,Medium
+2026-09-11,CMP-5064,Furniture,Seating,Ergonomic Mesh Chair,West,United States,California,Los Angeles,1935.51,-575.15,8,0.55,45.6,High
+2026-07-03,CMP-5065,Furniture,Desks,Executive Standing Desk,East,United States,New York,New York City,1582.11,-64.84,5,0.3,33,Low
+2026-03-12,CMP-5066,Furniture,Seating,Ergonomic Mesh Chair,Central,United States,Ohio,Columbus,1930.6,-29.64,7,0.3,41.4,Low
+2026-03-04,CMP-5067,Office Supplies,Paper,Recycled Bulk Carton,East,United States,New York,New York City,357.85,17.71,6,0.2,37.2,Medium
+2026-10-17,CMP-5068,Technology,Displays,34-inch Curved Monitor,Central,United States,Ohio,Columbus,3825.32,230.73,8,0.2,45.6,Medium
+2026-06-10,CMP-5069,Office Supplies,Paper,Recycled Bulk Carton,West,United States,Arizona,Phoenix,334.73,-97.05,6,0.55,37.2,High
+2026-09-09,CMP-5070,Furniture,Desks,Executive Standing Desk,East,United States,New York,New York City,2742.13,802.95,9,0,49.8,Medium
+2026-07-09,CMP-5071,Office Supplies,Paper,Recycled Bulk Carton,West,United States,Arizona,Phoenix,54.31,4.19,1,0.2,16.2,Medium
+2026-04-27,CMP-5015,Office Supplies,Paper,Recycled Bulk Carton,West,United States,Arizona,Phoenix,110.32,-13.62,2,0.4,20.4,High
+2026-04-01,CMP-5017,Furniture,Desks,Executive Standing Desk,South,United States,Florida,Miami,3382.6,735.82,10,0.05,54,Medium
+2025-12-24,CMP-5024,Technology,Laptops,UltraBook Pro 14,Central,United States,Texas,Dallas,1633.18,-199.28,4,0.4,28.8,Medium
+2026-08-26,CMP-5007,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Illinois,Chicago,135.38,31.19,2,0.05,20.4,High
+2026-04-25,CMP-5015,Technology,Laptops,UltraBook Pro 14,West,United States,Arizona,Phoenix,961.57,187.33,2,0.1,20.4,Medium
+2026-02-19,CMP-5002,Technology,Displays,34-inch Curved Monitor,East,United States,Pennsylvania,Philadelphia,1832.54,201.76,4,0.15,28.8,Critical
+2026-02-25,CMP-5020,Technology,Displays,34-inch Curved Monitor,East,United States,New York,New York City,2383.43,577.46,5,0.05,33,Low
+2026-02-02,CMP-5020,Furniture,Desks,Executive Standing Desk,East,United States,New York,New York City,718.79,192.11,2,0,20.4,Medium
+2026-08-07,CMP-5004,Furniture,Seating,Ergonomic Mesh Chair,West,United States,Washington,Seattle,2043.35,490.43,7,0.05,41.4,High
+2026-10-19,CMP-5001,Office Supplies,Storage,Modular Desk Organizer,East,United States,New York,New York City,297.79,-45.35,5,0.4,33,Low
+2026-03-04,CMP-5010,Technology,Displays,34-inch Curved Monitor,West,United States,Arizona,Phoenix,511.16,123.54,1,0.05,16.2,Critical
+2026-09-14,CMP-5014,Technology,Displays,34-inch Curved Monitor,East,United States,Pennsylvania,Philadelphia,4014.45,366.13,8,0.2,45.6,Low
+2026-03-07,CMP-5029,Furniture,Seating,Ergonomic Mesh Chair,West,United States,California,San Francisco,2683.03,571.28,9,0.05,49.8,High
+2025-12-30,CMP-5001,Furniture,Desks,Executive Standing Desk,South,United States,Georgia,Atlanta,1827.13,-101.66,7,0.3,41.4,Low
+2026-06-27,CMP-5007,Furniture,Desks,Executive Standing Desk,West,United States,Washington,Seattle,1322.48,-399.72,6,0.55,37.2,Medium
+2025-11-30,CMP-5024,Furniture,Desks,Executive Standing Desk,South,United States,Tennessee,Nashville,904.52,53.54,3,0.2,24.6,Medium
+2026-05-21,CMP-5003,Furniture,Seating,Ergonomic Mesh Chair,East,United States,Massachusetts,Boston,1053.65,314.62,3,0,24.6,Low
+2025-10-27,CMP-5027,Office Supplies,Storage,Modular Desk Organizer,Central,United States,Illinois,Chicago,62.17,5.24,1,0.2,16.2,Medium
+2026-08-31,CMP-5005,Furniture,Desks,Executive Standing Desk,South,United States,Florida,Miami,1764.65,229.83,6,0.15,37.2,Medium
+2026-04-01,CMP-5010,Furniture,Seating,Ergonomic Mesh Chair,West,United States,California,Los Angeles,971.62,122.16,3,0.15,24.6,High
+2025-10-17,CMP-5029,Technology,Displays,34-inch Curved Monitor,West,United States,Arizona,Phoenix,2078.17,455.58,4,0.05,28.8,Medium
+2026-07-29,CMP-5003,Furniture,Seating,Ergonomic Mesh Chair,West,United States,California,San Francisco,364.33,101.26,1,0,16.2,Low
+2025-10-10,CMP-5023,Furniture,Desks,Executive Standing Desk,West,United States,Arizona,Phoenix,1942.73,547.44,6,0,37.2,High
+2026-11-08,CMP-5013,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Minnesota,Minneapolis,471.63,28.61,7,0.2,41.4,Low
+2026-05-23,CMP-5002,Furniture,Seating,Ergonomic Mesh Chair,South,United States,Georgia,Atlanta,2247.43,653.42,7,0,41.4,Low
+2026-02-25,CMP-5010,Technology,Displays,34-inch Curved Monitor,South,United States,North Carolina,Charlotte,3355.71,778.28,7,0.05,41.4,High
+2026-05-31,CMP-5024,Office Supplies,Storage,Modular Desk Organizer,West,United States,Washington,Seattle,436.82,-127.3,9,0.55,49.8,Low
+2026-01-19,CMP-5010,Furniture,Seating,Ergonomic Mesh Chair,South,United States,Tennessee,Nashville,1505.29,-410.58,6,0.55,37.2,Medium
+2026-01-26,CMP-5004,Office Supplies,Storage,Modular Desk Organizer,West,United States,Arizona,Phoenix,110.47,-32.17,2,0.55,20.4,Low
+2026-07-18,CMP-5006,Technology,Laptops,UltraBook Pro 14,South,United States,North Carolina,Charlotte,828.22,106.51,2,0.15,20.4,High
+2026-04-21,CMP-5025,Technology,Displays,34-inch Curved Monitor,West,United States,Arizona,Phoenix,2130.99,408.15,5,0.1,33,Low
+2026-04-09,CMP-5024,Furniture,Desks,Executive Standing Desk,East,United States,Pennsylvania,Philadelphia,1186.88,-330.71,5,0.55,33,Critical
+2025-11-21,CMP-5022,Technology,Laptops,UltraBook Pro 14,West,United States,California,Los Angeles,5235.56,1304.84,10,0.05,54,Medium
+2026-04-06,CMP-5010,Technology,Laptops,UltraBook Pro 14,East,United States,Massachusetts,Boston,3308.62,294.67,8,0.2,45.6,High
+2026-08-08,CMP-5024,Technology,Laptops,UltraBook Pro 14,Central,United States,Texas,Dallas,3381.96,480.26,7,0.15,41.4,High
+2026-02-01,CMP-5001,Furniture,Desks,Executive Standing Desk,Central,United States,Texas,Houston,542.05,-9.14,2,0.3,20.4,Medium
+2026-09-06,CMP-5012,Technology,Displays,34-inch Curved Monitor,Central,United States,Texas,Houston,3663.6,-434.32,10,0.4,54,Critical
+2026-03-04,CMP-5019,Office Supplies,Paper,Recycled Bulk Carton,East,United States,New Jersey,Newark,372.04,-20.35,6,0.3,37.2,Medium
+2026-06-05,CMP-5010,Technology,Laptops,UltraBook Pro 14,East,United States,New Jersey,Newark,4815.79,1030.46,9,0.05,49.8,Medium
+2025-11-06,CMP-5023,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Illinois,Chicago,315.01,-98.64,6,0.55,37.2,Low
+2026-09-14,CMP-5022,Furniture,Seating,Ergonomic Mesh Chair,South,United States,North Carolina,Charlotte,1759.19,-224.8,7,0.4,41.4,Medium
+2025-10-23,CMP-5004,Furniture,Seating,Ergonomic Mesh Chair,South,United States,North Carolina,Charlotte,874.18,-136.91,3,0.4,24.6,Critical
+2026-05-29,CMP-5001,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Illinois,Chicago,62.52,10.26,1,0.1,16.2,Medium
+2026-05-19,CMP-5019,Furniture,Seating,Ergonomic Mesh Chair,West,United States,Colorado,Denver,633.64,66.81,2,0.15,20.4,Medium
+2026-08-07,CMP-5009,Technology,Laptops,UltraBook Pro 14,Central,United States,Minnesota,Minneapolis,4221.41,667.63,9,0.1,49.8,Low
+2026-09-28,CMP-5030,Office Supplies,Storage,Modular Desk Organizer,Central,United States,Illinois,Chicago,374.61,-8.42,7,0.3,41.4,High
+2026-05-28,CMP-5027,Office Supplies,Storage,Modular Desk Organizer,East,United States,New York,New York City,60.89,7.27,1,0.15,16.2,Low
+2026-01-03,CMP-5002,Furniture,Desks,Executive Standing Desk,Central,United States,Minnesota,Minneapolis,553.4,63.94,2,0.15,20.4,Medium
+2026-04-22,CMP-5007,Technology,Laptops,UltraBook Pro 14,Central,United States,Texas,Dallas,4379.89,-230.7,10,0.3,54,Low
+2026-05-18,CMP-5022,Furniture,Seating,Ergonomic Mesh Chair,South,United States,Georgia,Atlanta,568.15,56.92,2,0.15,20.4,Medium
+2026-10-29,CMP-5009,Office Supplies,Paper,Recycled Bulk Carton,South,United States,Tennessee,Nashville,163.39,-26.04,3,0.4,24.6,High
+2025-11-17,CMP-5013,Office Supplies,Paper,Recycled Bulk Carton,West,United States,Arizona,Phoenix,497.44,-135.91,9,0.55,49.8,Medium
+2026-06-22,CMP-5022,Technology,Laptops,UltraBook Pro 14,Central,United States,Ohio,Columbus,3256.47,945.45,6,0,37.2,Medium
+2026-04-10,CMP-5023,Office Supplies,Storage,Modular Desk Organizer,South,United States,Tennessee,Nashville,471.66,89.71,8,0.1,45.6,Low
+2026-04-04,CMP-5021,Furniture,Seating,Ergonomic Mesh Chair,East,United States,New Jersey,Newark,1816.09,526.87,6,0,37.2,Medium
+2026-05-17,CMP-5007,Furniture,Desks,Executive Standing Desk,West,United States,Arizona,Phoenix,693.91,111.94,2,0.1,20.4,Medium
+2026-07-27,CMP-5026,Office Supplies,Storage,Modular Desk Organizer,East,United States,New Jersey,Newark,472.98,118.91,7,0.05,41.4,Low
+2026-03-28,CMP-5016,Technology,Laptops,UltraBook Pro 14,West,United States,Arizona,Phoenix,4891.85,1278.76,9,0,49.8,High
+2026-07-22,CMP-5014,Office Supplies,Storage,Modular Desk Organizer,West,United States,California,Los Angeles,199.57,54.55,3,0,24.6,High
+2026-04-21,CMP-5017,Technology,Laptops,UltraBook Pro 14,West,United States,California,San Francisco,3225.89,628.14,6,0.1,37.2,Low
+2025-11-16,CMP-5024,Technology,Laptops,UltraBook Pro 14,East,United States,Massachusetts,Boston,3578.85,456.27,8,0.15,45.6,Medium
+2026-07-26,CMP-5020,Furniture,Desks,Executive Standing Desk,Central,United States,Minnesota,Minneapolis,2649.16,-842.9,10,0.55,54,Critical
+2025-12-24,CMP-5005,Technology,Laptops,UltraBook Pro 14,South,United States,Georgia,Atlanta,3674.48,-53.57,8,0.3,45.6,Low
+2026-09-02,CMP-5019,Furniture,Seating,Ergonomic Mesh Chair,Central,United States,Texas,Dallas,2278.48,-297.62,8,0.4,45.6,High
+2025-11-12,CMP-5014,Furniture,Desks,Executive Standing Desk,East,United States,Massachusetts,Boston,3101.98,909.94,9,0,49.8,Critical
+2026-05-29,CMP-5029,Furniture,Desks,Executive Standing Desk,East,United States,Massachusetts,Boston,2565.01,366.24,9,0.15,49.8,High
+2025-12-28,CMP-5015,Technology,Displays,34-inch Curved Monitor,West,United States,California,San Francisco,914.67,194.79,2,0.05,20.4,Medium
+2025-12-30,CMP-5025,Furniture,Seating,Ergonomic Mesh Chair,Central,United States,Illinois,Chicago,2035.24,384.6,6,0.1,37.2,Medium
+2025-10-24,CMP-5007,Technology,Laptops,UltraBook Pro 14,South,United States,Georgia,Atlanta,484.18,35.3,1,0.2,16.2,High
+2026-03-09,CMP-5002,Office Supplies,Paper,Recycled Bulk Carton,South,United States,Florida,Miami,519.08,28.96,9,0.2,49.8,Low
+2025-11-05,CMP-5024,Technology,Laptops,UltraBook Pro 14,South,United States,North Carolina,Charlotte,1463.63,-400.33,4,0.55,28.8,Critical
+2026-10-06,CMP-5008,Technology,Displays,34-inch Curved Monitor,Central,United States,Ohio,Columbus,1332.56,383.17,3,0,24.6,High
+2026-10-15,CMP-5004,Furniture,Seating,Ergonomic Mesh Chair,West,United States,California,San Francisco,3041.49,357.89,9,0.15,49.8,Critical
+2026-02-17,CMP-5024,Technology,Displays,34-inch Curved Monitor,East,United States,Pennsylvania,Philadelphia,995.6,86.3,2,0.2,20.4,High
+2026-09-11,CMP-5002,Furniture,Seating,Ergonomic Mesh Chair,Central,United States,Ohio,Columbus,1132.8,154.9,4,0.15,28.8,Critical
+2026-10-14,CMP-5003,Technology,Laptops,UltraBook Pro 14,Central,United States,Illinois,Chicago,3264.46,716.22,6,0.05,37.2,High
+2026-02-14,CMP-5008,Furniture,Desks,Executive Standing Desk,East,United States,Massachusetts,Boston,507.69,-143.48,2,0.55,20.4,Critical
+2025-12-05,CMP-5026,Office Supplies,Paper,Recycled Bulk Carton,East,United States,New York,New York City,270.4,-75.14,5,0.55,33,Low
+2026-10-03,CMP-5011,Office Supplies,Storage,Modular Desk Organizer,West,United States,Colorado,Denver,594.16,75.65,10,0.15,54,Critical
+2025-12-15,CMP-5011,Furniture,Desks,Executive Standing Desk,Central,United States,Illinois,Chicago,3400.34,597.76,10,0.1,54,High
+2026-02-10,CMP-5014,Technology,Laptops,UltraBook Pro 14,West,United States,California,San Francisco,1582.46,452.71,3,0,24.6,Medium
+2026-03-19,CMP-5009,Furniture,Seating,Ergonomic Mesh Chair,South,United States,Georgia,Atlanta,349.07,95.29,1,0,16.2,Critical
+2026-05-03,CMP-5020,Furniture,Seating,Ergonomic Mesh Chair,South,United States,Georgia,Atlanta,2690.91,-397.28,9,0.4,49.8,High
+2026-04-02,CMP-5010,Furniture,Seating,Ergonomic Mesh Chair,West,United States,California,Los Angeles,2858.1,441.82,9,0.1,49.8,Critical
+2025-10-29,CMP-5001,Technology,Displays,34-inch Curved Monitor,South,United States,North Carolina,Charlotte,2747.95,793.6,5,0,33,Low
+2025-12-22,CMP-5024,Technology,Displays,34-inch Curved Monitor,Central,United States,Texas,Dallas,1694.75,97.41,4,0.2,28.8,High
+2026-02-05,CMP-5012,Furniture,Seating,Ergonomic Mesh Chair,West,United States,Arizona,Phoenix,1232.29,134.03,4,0.15,28.8,Medium
+2026-01-25,CMP-5007,Furniture,Desks,Executive Standing Desk,West,United States,Colorado,Denver,594.46,127.16,2,0.05,20.4,Medium
+2026-02-09,CMP-5001,Technology,Displays,34-inch Curved Monitor,Central,United States,Illinois,Chicago,3584.61,778.7,7,0.05,41.4,Medium
+2026-05-12,CMP-5004,Furniture,Seating,Ergonomic Mesh Chair,Central,United States,Minnesota,Minneapolis,843.08,84.86,3,0.15,24.6,Medium
+2026-05-07,CMP-5018,Technology,Laptops,UltraBook Pro 14,West,United States,Arizona,Phoenix,941.15,-23.88,2,0.3,20.4,Critical
+2026-06-20,CMP-5005,Furniture,Seating,Ergonomic Mesh Chair,East,United States,Massachusetts,Boston,1693.53,425.1,5,0.05,33,Low
+2026-06-02,CMP-5028,Office Supplies,Storage,Modular Desk Organizer,Central,United States,Texas,Dallas,140.73,29.48,2,0.05,20.4,Low
+2026-04-29,CMP-5013,Technology,Laptops,UltraBook Pro 14,South,United States,North Carolina,Charlotte,3355.27,195.79,8,0.2,45.6,Critical
+2026-04-16,CMP-5024,Furniture,Seating,Ergonomic Mesh Chair,South,United States,Georgia,Atlanta,633.41,-23.42,2,0.3,20.4,Critical
+2026-11-03,CMP-5022,Office Supplies,Paper,Recycled Bulk Carton,East,United States,New York,New York City,301.17,74.46,5,0.05,33,Medium
+2025-10-15,CMP-5007,Office Supplies,Storage,Modular Desk Organizer,West,United States,California,San Francisco,714.42,164.03,10,0.05,54,High
+2025-10-16,CMP-5009,Technology,Displays,34-inch Curved Monitor,South,United States,Tennessee,Nashville,1579.77,-442.5,4,0.55,28.8,High
+2025-11-09,CMP-5023,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Texas,Dallas,359.29,51.34,6,0.15,37.2,Medium
+2025-10-29,CMP-5017,Office Supplies,Paper,Recycled Bulk Carton,East,United States,Pennsylvania,Philadelphia,180.16,40.61,3,0.05,24.6,Critical
+2026-08-14,CMP-5011,Office Supplies,Storage,Modular Desk Organizer,Central,United States,Minnesota,Minneapolis,280.9,-76.65,5,0.55,33,Low
+2025-10-26,CMP-5007,Technology,Displays,34-inch Curved Monitor,West,United States,Colorado,Denver,5057.5,554.73,10,0.15,54,High
+2026-03-03,CMP-5007,Furniture,Desks,Executive Standing Desk,East,United States,Pennsylvania,Philadelphia,1761.87,-508.49,7,0.55,41.4,Low
+2026-04-13,CMP-5011,Office Supplies,Storage,Modular Desk Organizer,Central,United States,Ohio,Columbus,558.13,81.25,10,0.15,54,High
+2026-08-15,CMP-5024,Technology,Displays,34-inch Curved Monitor,Central,United States,Illinois,Chicago,736.38,-97.6,2,0.4,20.4,Critical
+2025-11-20,CMP-5009,Office Supplies,Paper,Recycled Bulk Carton,Central,United States,Texas,Houston,471.19,-147.29,9,0.55,49.8,Medium
+2026-01-21,CMP-5003,Office Supplies,Paper,Recycled Bulk Carton,East,United States,New Jersey,Newark,207.63,-7.98,4,0.3,28.8,Medium
+2026-03-14,CMP-5027,Office Supplies,Paper,Recycled Bulk Carton,West,United States,California,Los Angeles,278.06,-85.45,5,0.55,33,Critical

@@ -167,22 +167,26 @@ export default function AnalystWorkspace() {
             </motion.div>
           )}
 
-          {activeTab === 'correlation' && (
+          {activeTab === 'correlation' && (() => {
+            const corrData = stats?.correlationMatrix?.columns
+              ? stats.correlationMatrix
+              : stats?.correlationMatrix?.matrixData;
+            return (
             <motion.div initial={{opacity:0}} animate={{opacity:1}} className="bg-slate-900 border border-slate-800 rounded-xl p-6 flex items-center justify-center min-h-[400px]">
                {/* Simplified correlation display */}
-               {stats?.correlationMatrix?.columns ? (
+               {corrData?.columns ? (
                   <div className="overflow-x-auto w-full">
                     <table className="w-full text-center border-collapse">
                       <thead>
                         <tr>
                           <th className="p-2 border-b border-slate-800"></th>
-                          {stats.correlationMatrix.columns.map(c => <th key={c} className="p-2 border-b border-slate-800 text-xs text-slate-400">{c}</th>)}
+                          {corrData.columns.map(c => <th key={c} className="p-2 border-b border-slate-800 text-xs text-slate-400">{c}</th>)}
                         </tr>
                       </thead>
                       <tbody>
-                        {stats.correlationMatrix.matrix.map((row, i) => (
+                        {corrData.matrix.map((row, i) => (
                           <tr key={i}>
-                            <td className="p-2 border-b border-slate-800 text-xs text-slate-400 text-left font-medium">{stats.correlationMatrix.columns[i]}</td>
+                            <td className="p-2 border-b border-slate-800 text-xs text-slate-400 text-left font-medium">{corrData.columns[i]}</td>
                             {row.map((val, j) => {
                               const opacity = Math.abs(val);
                               const color = val > 0 ? `rgba(16, 185, 129, ${opacity})` : `rgba(244, 63, 94, ${opacity})`;
@@ -199,7 +203,8 @@ export default function AnalystWorkspace() {
                   </div>
                ) : <p className="text-slate-500">Correlation Matrix not generated for this dataset.</p>}
             </motion.div>
-          )}
+            );
+          })()}
 
           {activeTab === 'dictionary' && (
             <motion.div initial={{opacity:0}} animate={{opacity:1}} className="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">

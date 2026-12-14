@@ -1,40 +1,31 @@
+const { Prisma } = require('@prisma/client');
 const prisma = require('../utils/prisma');
 const logger = require('../config/logger');
 const axios = require('axios');
 
-// Grab the URL from the environment, or default to localhost for development
 const rawPythonUrl = process.env.PYTHON_SERVICE_URL || 'http://localhost:8000';
-
-// Strip any accidental trailing slashes to prevent broken paths like .com//api
 const PYTHON_SERVICE_URL = rawPythonUrl.replace(/\/$/, '');
 
 /**
- * ANALYTICS SERVICE
- * ─────────────────
- * All analytics queries against PostgreSQL via Prisma.
- * Supports optional datasetId, date range, region, and category filters.
- *
- * Design decisions:
- *  - Every function accepts a `filters` object (all optional).
- *  - Date filtering is applied at the SalesData level for accurate aggregation.
- *  - Cached results (Forecast, BusinessInsight, CorrelationMatrix) are served
- *    directly from their tables — no re-computation per request.
- */
-
-// ─────────────────────────────────────────────────────────
-// Shared helpers
-// ─────────────────────────────────────────────────────────
-
-/**
  * Build a Prisma `where` clause for SalesData from common filters.
- * @param {object} filters
- * @returns {object} Prisma where object
+ * Always scopes to the authenticated user's non-deleted datasets when userId is provided.
  */
 const buildSalesWhere = (filters = {}) => {
   const where = {};
 
   if (filters.datasetId) {
     where.datasetId = filters.datasetId;
+  }
+
+  if (filters.userId) {
+    where.dataset = {
+      userId: filters.userId,
+      deletedAt: null,
+    };
+  } else {
+    where.dataset = {
+      deletedAt: null,
+    };
   }
 
   if (filters.startDate || filters.endDate) {
@@ -54,13 +45,8 @@ const buildSalesWhere = (filters = {}) => {
   return where;
 };
 
-// ─────────────────────────────────────────────────────────
-// KPI Metrics
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/kpi
- * Top-line business metrics for the dashboard header.
  */
 const getKPIMetrics = async (filters = {}) => {
   const where = buildSalesWhere(filters);
@@ -92,13 +78,8 @@ const getKPIMetrics = async (filters = {}) => {
   };
 };
 
-// ─────────────────────────────────────────────────────────
-// Revenue by Region
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/revenue
- * Revenue grouped by region — drives the pie/donut chart.
  */
 const getRevenueByRegion = async (filters = {}) => {
   const where = buildSalesWhere(filters);
@@ -125,64 +106,73 @@ const getRevenueByRegion = async (filters = {}) => {
   });
 };
 
-// ─────────────────────────────────────────────────────────
-// Revenue Trends
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/trends
- * Revenue over time. Granularity: daily | monthly | yearly.
- * Uses raw SQL aggregation via $queryRaw for date truncation.
+ * Aggregates directly in PostgreSQL via DATE_TRUNC so large datasets never OOM Node.js.
  */
 const getRevenueTrends = async (filters = {}) => {
-  const where = buildSalesWhere(filters);
   const granularity = filters.granularity || 'monthly';
+  const truncUnit =
+    granularity === 'daily' ? 'day' : granularity === 'yearly' ? 'year' : 'month';
 
-  // We use Prisma's groupBy + post-process for granularity
-  // For monthly/yearly we truncate the date in application code
-  const result = await prisma.salesData.findMany({
-    where,
-    select: { date: true, amount: true, profit: true },
-    orderBy: { date: 'asc' },
-  });
-
-  // Group by the requested granularity
-  const grouped = {};
-  for (const row of result) {
-    let key;
-    const d = new Date(row.date);
-    if (granularity === 'daily') {
-      key = d.toISOString().split('T')[0];
-    } else if (granularity === 'monthly') {
-      key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    } else {
-      key = String(d.getFullYear());
-    }
-
-    if (!grouped[key]) {
-      grouped[key] = { date: key, revenue: 0, profit: 0, orders: 0 };
-    }
-    grouped[key].revenue += parseFloat(row.amount || 0);
-    grouped[key].profit += parseFloat(row.profit || 0);
-    grouped[key].orders += 1;
+  const conditions = [Prisma.sql`d."deletedAt" IS NULL`];
+  if (filters.userId) {
+    conditions.push(Prisma.sql`d."userId" = ${filters.userId}`);
+  }
+  if (filters.datasetId) {
+    conditions.push(Prisma.sql`s."datasetId" = ${filters.datasetId}`);
+  }
+  if (filters.startDate) {
+    conditions.push(Prisma.sql`s."date" >= ${new Date(filters.startDate)}`);
+  }
+  if (filters.endDate) {
+    conditions.push(Prisma.sql`s."date" <= ${new Date(filters.endDate)}`);
+  }
+  if (filters.region) {
+    conditions.push(Prisma.sql`s."region" ILIKE ${`%${filters.region}%`}`);
+  }
+  if (filters.category) {
+    conditions.push(Prisma.sql`s."productCategory" ILIKE ${`%${filters.category}%`}`);
   }
 
-  return Object.values(grouped)
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map((row) => ({
-      ...row,
-      revenue: parseFloat(row.revenue.toFixed(2)),
-      profit: parseFloat(row.profit.toFixed(2)),
-    }));
-};
+  const whereSql = Prisma.join(conditions, ' AND ');
+  const truncLiteral = Prisma.raw(`'${truncUnit}'`);
 
-// ─────────────────────────────────────────────────────────
-// Sales by Category
-// ─────────────────────────────────────────────────────────
+  const rows = await prisma.$queryRaw`
+    SELECT
+      DATE_TRUNC(${truncLiteral}, s."date") AS bucket,
+      COALESCE(SUM(s."amount"), 0)::float8 AS revenue,
+      COALESCE(SUM(s."profit"), 0)::float8 AS profit,
+      COUNT(s."id")::int AS orders
+    FROM "sales_data" s
+    INNER JOIN "datasets" d ON d."id" = s."datasetId"
+    WHERE ${whereSql}
+    GROUP BY bucket
+    ORDER BY bucket ASC
+  `;
+
+  return rows.map((row) => {
+    const d = new Date(row.bucket);
+    let dateLabel;
+    if (granularity === 'daily') {
+      dateLabel = d.toISOString().split('T')[0];
+    } else if (granularity === 'yearly') {
+      dateLabel = String(d.getUTCFullYear());
+    } else {
+      dateLabel = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+    }
+
+    return {
+      date: dateLabel,
+      revenue: parseFloat(Number(row.revenue || 0).toFixed(2)),
+      profit: parseFloat(Number(row.profit || 0).toFixed(2)),
+      orders: Number(row.orders || 0),
+    };
+  });
+};
 
 /**
  * GET /api/v1/analytics/products
- * Revenue grouped by product category — drives the bar chart.
  */
 const getSalesByCategory = async (filters = {}) => {
   const where = buildSalesWhere(filters);
@@ -204,18 +194,12 @@ const getSalesByCategory = async (filters = {}) => {
   }));
 };
 
-// ─────────────────────────────────────────────────────────
-// Top Products
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/top-products
- * Top N products by revenue (uses productName or subCategory fallback).
  */
 const getTopProducts = async (filters = {}, limit = 10) => {
   const where = buildSalesWhere(filters);
 
-  // Try by productName first, fall back to subCategory
   const byProduct = await prisma.salesData.groupBy({
     by: ['productName'],
     _sum: { amount: true, profit: true },
@@ -234,7 +218,6 @@ const getTopProducts = async (filters = {}, limit = 10) => {
     }));
   }
 
-  // Fallback to subCategory
   const bySubCat = await prisma.salesData.groupBy({
     by: ['subCategory'],
     _sum: { amount: true, profit: true },
@@ -252,64 +235,56 @@ const getTopProducts = async (filters = {}, limit = 10) => {
   }));
 };
 
-// ─────────────────────────────────────────────────────────
-// System Metrics
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/metrics
- * System-wide operational metrics.
  */
-const getSystemMetrics = async () => {
+const getSystemMetrics = async (userId) => {
+  const datasetWhere = { deletedAt: null, ...(userId ? { userId } : {}) };
+  const salesWhere = { dataset: datasetWhere };
+
   const [totalDatasets, completedDatasets, totalRecords, revenue] = await Promise.all([
-    prisma.dataset.count({ where: { deletedAt: null } }),
-    prisma.dataset.count({ where: { status: 'COMPLETED', deletedAt: null } }),
-    prisma.salesData.count(),
-    prisma.salesData.aggregate({ _sum: { amount: true } }),
+    prisma.dataset.count({ where: datasetWhere }),
+    prisma.dataset.count({ where: { ...datasetWhere, status: 'COMPLETED' } }),
+    prisma.salesData.count({ where: salesWhere }),
+    prisma.salesData.aggregate({ _sum: { amount: true }, where: salesWhere }),
   ]);
 
   return {
     totalDatasets,
     completedDatasets,
-    processingRate: totalDatasets > 0
-      ? parseFloat(((completedDatasets / totalDatasets) * 100).toFixed(1))
-      : 0,
+    processingRate:
+      totalDatasets > 0
+        ? parseFloat(((completedDatasets / totalDatasets) * 100).toFixed(1))
+        : 0,
     totalRecords,
     totalRevenue: parseFloat(revenue._sum.amount || 0),
   };
 };
 
-// ─────────────────────────────────────────────────────────
-// Forecasts (from cache)
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/forecast
- * Returns the most recent forecast for a dataset from the DB cache.
  */
-const getForecast = async (datasetId, horizon = 90) => {
-  const where = {};
+const getForecast = async (datasetId, horizon = 90, userId) => {
+  const where = {
+    horizon,
+    dataset: { deletedAt: null, ...(userId ? { userId } : {}) },
+  };
   if (datasetId) where.datasetId = datasetId;
-  where.horizon = horizon;
 
-  const forecast = await prisma.forecast.findFirst({
+  return prisma.forecast.findFirst({
     where,
     orderBy: { generatedAt: 'desc' },
   });
-
-  return forecast;
 };
-
-// ─────────────────────────────────────────────────────────
-// Correlation Matrix (from cache)
-// ─────────────────────────────────────────────────────────
 
 /**
  * GET /api/v1/analytics/correlation
- * Returns the most recent correlation matrix for a dataset.
  */
-const getCorrelationMatrix = async (datasetId) => {
-  const where = datasetId ? { datasetId } : {};
+const getCorrelationMatrix = async (datasetId, userId) => {
+  const where = {
+    dataset: { deletedAt: null, ...(userId ? { userId } : {}) },
+    ...(datasetId ? { datasetId } : {}),
+  };
 
   return prisma.correlationMatrix.findFirst({
     where,
@@ -317,70 +292,65 @@ const getCorrelationMatrix = async (datasetId) => {
   });
 };
 
-// ─────────────────────────────────────────────────────────
-// Column Stats (from cache)
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/columns
- * Returns column-level profiling stats for a dataset.
  */
-const getColumnStats = async (datasetId) => {
+const getColumnStats = async (datasetId, userId) => {
   if (!datasetId) {
-    // Return stats for the most recently completed dataset
     const latest = await prisma.dataset.findFirst({
-      where: { status: 'COMPLETED', deletedAt: null },
+      where: {
+        status: 'COMPLETED',
+        deletedAt: null,
+        ...(userId ? { userId } : {}),
+      },
       orderBy: { processedAt: 'desc' },
     });
     if (!latest) return [];
-    return prisma.columnStat.findMany({ where: { datasetId: latest.id } });
+    return prisma.columnStat.findMany({
+      where: { datasetId: latest.id },
+      orderBy: { columnName: 'asc' },
+    });
   }
 
   return prisma.columnStat.findMany({
-    where: { datasetId },
+    where: {
+      datasetId,
+      dataset: { deletedAt: null, ...(userId ? { userId } : {}) },
+    },
     orderBy: { columnName: 'asc' },
   });
 };
 
-// ─────────────────────────────────────────────────────────
-// Customer Segments (from cache)
-// ─────────────────────────────────────────────────────────
-
 /**
  * GET /api/v1/analytics/segments
- * Returns customer segmentation insight from cache.
  */
-const getCustomerSegments = async (datasetId) => {
-  const where = { insightType: 'CUSTOMER_SEGMENTS' };
-  if (datasetId) where.datasetId = datasetId;
+const getCustomerSegments = async (datasetId, userId) => {
+  const where = {
+    insightType: 'CUSTOMER_SEGMENTS',
+    dataset: { deletedAt: null, ...(userId ? { userId } : {}) },
+    ...(datasetId ? { datasetId } : {}),
+  };
 
-  return prisma.businessInsight.findFirst({
+  const insight = await prisma.businessInsight.findFirst({
     where,
     orderBy: { generatedAt: 'desc' },
   });
+
+  return insight?.data || { segments: [], totalCustomers: 0 };
 };
 
-// ─────────────────────────────────────────────────────────
-// Natural Language Analytics
-// ─────────────────────────────────────────────────────────
-
 /**
- * Sends a natural language question to the Python service to be translated to SQL and executed.
- * @param {string} datasetId
- * @param {string} question
- * @returns {object} { query, data, explanation, chartType }
+ * Natural Language Analytics
  */
 const askNaturalLanguage = async (datasetId, userId, question) => {
   try {
-    // Fetch dataset schema (mocked or from DB)
-    const dataset = await prisma.dataset.findUnique({
-      where: { id: datasetId },
-      include: { dataProfile: true },
+    await prisma.dataset.findFirstOrThrow({
+      where: { id: datasetId, userId, deletedAt: null },
     });
 
     const response = await axios.post(`${PYTHON_SERVICE_URL}/ask`, {
       datasetId,
-      question
+      question,
     });
 
     return response.data;
@@ -394,16 +364,13 @@ const askNaturalLanguage = async (datasetId, userId, question) => {
 };
 
 /**
- * Sends a scenario simulation request to the Python service.
- * @param {string} datasetId
- * @param {object} params
- * @returns {object} { baseline, simulated, deltas, explanation }
+ * Scenario simulation
  */
 const runScenario = async (datasetId, params) => {
   try {
     const response = await axios.post(`${PYTHON_SERVICE_URL}/scenario`, {
       datasetId,
-      ...params
+      ...params,
     });
     return response.data;
   } catch (error) {

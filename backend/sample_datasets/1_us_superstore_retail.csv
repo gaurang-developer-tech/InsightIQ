@@ -1,0 +1,141 @@
+Order Date,Customer ID,Category,Sub-Category,Product Name,Region,Country,State,City,Sales,Profit,Quantity,Discount,Shipping Cost,Order Priority
+2026-01-12,RET-1050,Office Supplies,Paper,Premium Bright Copy Paper,East,United States,Massachusetts,Boston,358.65,92.43,6,0,23.9,Medium
+2025-12-13,RET-1051,Technology,Phones,iPhone 15 Pro Enterprise,South,United States,Florida,Miami,2339.11,578.42,5,0,108.27,High
+2026-06-17,RET-1052,Office Supplies,Appliances,Smart Breakroom Brewer,West,United States,Washington,Seattle,230.81,65.22,5,0,14.02,Medium
+2025-08-27,RET-1053,Office Supplies,Binders,Heavy-Duty Archival Binder,Central,United States,Illinois,Chicago,89.5,8.11,2,0.2,6.1,Critical
+2026-01-18,RET-1054,Technology,Machines,LaserJet Pro Duplex,West,United States,California,Los Angeles,1676.86,342.32,4,0,117.13,Critical
+2025-11-07,RET-1055,Furniture,Furnishings,Acoustic Desk Divider,West,United States,Arizona,Phoenix,1347.52,63.71,6,0.1,59.77,Low
+2025-08-19,RET-1056,Furniture,Furnishings,Acoustic Desk Divider,Central,United States,Ohio,Columbus,1931.17,-504.4,8,0.5,91.55,Low
+2026-11-20,RET-1057,Furniture,Furnishings,Acoustic Desk Divider,Central,United States,Minnesota,Minneapolis,1127.47,-16.01,4,0.2,68.26,Critical
+2026-01-25,RET-1058,Technology,Machines,LaserJet Pro Duplex,East,United States,New Jersey,Newark,2407.34,5.63,6,0.3,141.73,Critical
+2026-04-24,RET-1059,Technology,Phones,iPhone 15 Pro Enterprise,South,United States,North Carolina,Charlotte,2532.77,525.74,6,0.05,156.4,Critical
+2026-04-05,RET-1060,Technology,Phones,iPhone 15 Pro Enterprise,Central,United States,Minnesota,Minneapolis,1545.31,222.83,4,0.1,93.65,High
+2026-11-03,RET-1061,Furniture,Bookcases,Modular Walnut Shelving,South,United States,Georgia,Atlanta,1116.2,156.61,4,0,74.92,Medium
+2026-02-10,RET-1062,Office Supplies,Binders,Heavy-Duty Archival Binder,South,United States,Florida,Miami,86.18,23.94,2,0,4.26,High
+2026-03-07,RET-1063,Office Supplies,Storage,Steel Filing Cabinet,Central,United States,Texas,Dallas,145.56,39.12,3,0,9.66,Low
+2025-11-10,RET-1064,Office Supplies,Binders,Heavy-Duty Archival Binder,Central,United States,Texas,Dallas,293.57,29.63,7,0.2,16.59,Medium
+2026-01-10,RET-1065,Office Supplies,Paper,Premium Bright Copy Paper,South,United States,Florida,Miami,104.9,21.26,2,0.05,7.02,High
+2025-12-16,RET-1066,Technology,Accessories,Logitech MX Dock,East,United States,Massachusetts,Boston,1882.18,16.54,6,0.3,104.19,Low
+2025-10-21,RET-1067,Office Supplies,Paper,Premium Bright Copy Paper,South,United States,Tennessee,Nashville,292.71,27.95,6,0.2,18.57,Critical
+2026-07-19,RET-1068,Furniture,Chairs,Herman Miller Aeron,South,United States,Georgia,Atlanta,210.46,15.77,1,0.1,13.53,Low
+2026-11-17,RET-1069,Technology,Phones,iPhone 15 Pro Enterprise,East,United States,Pennsylvania,Philadelphia,366.15,-15.81,1,0.3,24.24,Critical
+2026-05-24,RET-1020,Furniture,Tables,Standing Conference Table,East,United States,New York,New York City,541.83,26.74,2,0.1,27.77,Medium
+2025-11-23,RET-1021,Office Supplies,Paper,Premium Bright Copy Paper,South,United States,North Carolina,Charlotte,203.75,47.36,5,0.05,8.47,Low
+2026-03-29,RET-1007,Technology,Machines,LaserJet Pro Duplex,South,United States,Tennessee,Nashville,1658.04,335,5,0.05,99.42,Medium
+2025-10-13,RET-1027,Technology,Copiers,Canon ImageClass 450,South,United States,North Carolina,Charlotte,793.58,220.34,2,0,38.97,High
+2026-08-10,RET-1003,Furniture,Bookcases,Modular Walnut Shelving,East,United States,New York,New York City,579.15,111.78,2,0,34.36,Medium
+2025-08-22,RET-1027,Furniture,Tables,Standing Conference Table,Central,United States,Minnesota,Minneapolis,469.26,-80.25,2,0.4,20.41,Low
+2025-10-10,RET-1016,Furniture,Tables,Standing Conference Table,West,United States,Washington,Seattle,1215.27,30.38,6,0.15,67.22,Low
+2025-07-11,RET-1027,Technology,Copiers,Canon ImageClass 450,South,United States,Georgia,Atlanta,1297.23,337.67,4,0,84.21,Medium
+2025-11-13,RET-1010,Furniture,Furnishings,Acoustic Desk Divider,Central,United States,Texas,Houston,806.7,-15.22,4,0.2,42.82,Low
+2026-01-17,RET-1008,Office Supplies,Appliances,Smart Breakroom Brewer,Central,United States,Ohio,Columbus,312.5,50.85,7,0.1,19.74,Medium
+2026-09-22,RET-1018,Furniture,Chairs,Herman Miller Aeron,East,United States,Massachusetts,Boston,1607.73,232.84,6,0.05,75.39,Medium
+2025-08-01,RET-1014,Technology,Copiers,Canon ImageClass 450,Central,United States,Texas,Dallas,2319.79,-82.53,6,0.3,158.45,Critical
+2025-10-10,RET-1001,Technology,Copiers,Canon ImageClass 450,Central,United States,Minnesota,Minneapolis,460.86,95.44,1,0.05,26.17,Low
+2026-04-29,RET-1015,Office Supplies,Storage,Steel Filing Cabinet,South,United States,North Carolina,Charlotte,96.14,15.67,2,0.1,4.66,High
+2026-09-30,RET-1009,Office Supplies,Storage,Steel Filing Cabinet,East,United States,New York,New York City,234.91,26.16,5,0.2,14.62,High
+2026-10-18,RET-1011,Technology,Copiers,Canon ImageClass 450,West,United States,Washington,Seattle,1531.94,318.06,4,0,83.19,Low
+2026-06-20,RET-1021,Furniture,Chairs,Herman Miller Aeron,South,United States,Georgia,Atlanta,1047.34,92.59,4,0.05,44.68,Critical
+2025-12-18,RET-1001,Technology,Accessories,Logitech MX Dock,South,United States,Georgia,Atlanta,3127.34,678.07,7,0,157.86,Critical
+2025-11-03,RET-1005,Furniture,Tables,Standing Conference Table,Central,United States,Ohio,Columbus,687.43,-177.99,3,0.5,44.49,High
+2026-05-30,RET-1008,Furniture,Furnishings,Acoustic Desk Divider,East,United States,New Jersey,Newark,429.67,79.65,2,0,27.46,Low
+2025-11-15,RET-1003,Furniture,Tables,Standing Conference Table,East,United States,New Jersey,Newark,1673.34,111.7,8,0.15,94.7,High
+2026-09-28,RET-1009,Office Supplies,Paper,Premium Bright Copy Paper,South,United States,North Carolina,Charlotte,361.3,96.42,8,0,17.72,Low
+2025-07-31,RET-1004,Technology,Copiers,Canon ImageClass 450,East,United States,Pennsylvania,Philadelphia,2640.59,540.26,6,0.05,129.67,High
+2025-08-25,RET-1001,Office Supplies,Binders,Heavy-Duty Archival Binder,South,United States,Georgia,Atlanta,224.78,37.88,4,0.15,15.68,Medium
+2025-11-14,RET-1001,Technology,Copiers,Canon ImageClass 450,East,United States,Pennsylvania,Philadelphia,749.78,109.06,2,0.1,32.76,Critical
+2026-05-09,RET-1010,Furniture,Chairs,Herman Miller Aeron,South,United States,North Carolina,Charlotte,872.43,149.22,4,0,42.21,Critical
+2025-07-10,RET-1015,Furniture,Tables,Standing Conference Table,West,United States,Colorado,Denver,983.23,156.5,4,0,46.47,Medium
+2026-02-27,RET-1010,Office Supplies,Binders,Heavy-Duty Archival Binder,South,United States,Tennessee,Nashville,337.93,58.59,8,0.15,14.05,High
+2025-12-11,RET-1025,Furniture,Tables,Standing Conference Table,South,United States,North Carolina,Charlotte,533.57,50.39,2,0.05,34.12,High
+2025-12-28,RET-1022,Furniture,Bookcases,Modular Walnut Shelving,South,United States,Tennessee,Nashville,276.99,43.67,1,0,14.63,Low
+2026-08-16,RET-1032,Office Supplies,Appliances,Smart Breakroom Brewer,South,United States,Georgia,Atlanta,176.03,49.5,4,0,7.7,Low
+2026-05-28,RET-1004,Furniture,Bookcases,Modular Walnut Shelving,Central,United States,Minnesota,Minneapolis,2127.19,8.61,8,0.2,89.47,Low
+2026-07-30,RET-1027,Technology,Copiers,Canon ImageClass 450,Central,United States,Minnesota,Minneapolis,2084.53,485.33,5,0,120.62,High
+2026-10-18,RET-1001,Furniture,Bookcases,Modular Walnut Shelving,East,United States,Massachusetts,Boston,942.55,-103.24,4,0.3,39.79,Medium
+2026-04-02,RET-1013,Furniture,Bookcases,Modular Walnut Shelving,East,United States,Pennsylvania,Philadelphia,771.33,35.62,3,0.1,31.88,Medium
+2026-06-30,RET-1002,Furniture,Chairs,Herman Miller Aeron,South,United States,Tennessee,Nashville,926.47,85.77,4,0.1,48.48,High
+2025-09-01,RET-1006,Office Supplies,Paper,Premium Bright Copy Paper,West,United States,Arizona,Phoenix,372.82,31.25,7,0.2,23.13,Critical
+2026-04-02,RET-1022,Technology,Machines,LaserJet Pro Duplex,South,United States,Tennessee,Nashville,3741.58,808.36,8,0.05,253.81,High
+2025-10-14,RET-1005,Technology,Machines,LaserJet Pro Duplex,Central,United States,Ohio,Columbus,1602.95,246.61,5,0.15,107.21,Critical
+2025-12-26,RET-1017,Furniture,Bookcases,Modular Walnut Shelving,East,United States,Massachusetts,Boston,221.55,39.08,1,0,14.97,Medium
+2026-02-18,RET-1025,Office Supplies,Storage,Steel Filing Cabinet,South,United States,North Carolina,Charlotte,276.1,84.85,5,0,17.9,Critical
+2025-10-12,RET-1004,Technology,Machines,LaserJet Pro Duplex,Central,United States,Texas,Houston,2553.31,565.33,6,0,121.97,Low
+2025-08-24,RET-1017,Office Supplies,Storage,Steel Filing Cabinet,East,United States,Pennsylvania,Philadelphia,53.59,16.77,1,0,3.04,Critical
+2025-11-20,RET-1002,Office Supplies,Appliances,Smart Breakroom Brewer,East,United States,Pennsylvania,Philadelphia,217.12,31.13,4,0.2,9.28,Medium
+2026-09-29,RET-1029,Technology,Copiers,Canon ImageClass 450,West,United States,California,Los Angeles,895.9,163.31,2,0.1,37.6,Medium
+2025-10-14,RET-1009,Technology,Phones,iPhone 15 Pro Enterprise,West,United States,Colorado,Denver,363,54.07,1,0.1,15.49,Critical
+2025-11-21,RET-1001,Office Supplies,Storage,Steel Filing Cabinet,East,United States,New Jersey,Newark,202.2,24.58,5,0.2,8.56,Low
+2026-06-27,RET-1013,Furniture,Chairs,Herman Miller Aeron,Central,United States,Illinois,Chicago,1240.02,-373.08,5,0.5,59.62,Medium
+2025-07-07,RET-1014,Furniture,Furnishings,Acoustic Desk Divider,East,United States,Pennsylvania,Philadelphia,192.79,8.08,1,0.15,10.06,High
+2026-04-02,RET-1001,Technology,Phones,iPhone 15 Pro Enterprise,South,United States,Georgia,Atlanta,1296.65,264.44,4,0.05,66.54,High
+2026-11-04,RET-1001,Furniture,Tables,Standing Conference Table,West,United States,Colorado,Denver,1503.62,-80.21,6,0.3,99.37,Critical
+2026-07-26,RET-1013,Furniture,Tables,Standing Conference Table,Central,United States,Minnesota,Minneapolis,2087.2,-256.02,8,0.3,135.3,Low
+2025-12-03,RET-1004,Technology,Machines,LaserJet Pro Duplex,Central,United States,Texas,Houston,1605.34,190.24,4,0.15,100.9,High
+2025-12-13,RET-1014,Office Supplies,Paper,Premium Bright Copy Paper,Central,United States,Ohio,Columbus,107.94,20.19,2,0.15,5,Medium
+2025-07-02,RET-1002,Technology,Machines,LaserJet Pro Duplex,East,United States,New Jersey,Newark,1368.16,184.06,3,0.15,91.35,Medium
+2026-10-18,RET-1008,Office Supplies,Binders,Heavy-Duty Archival Binder,East,United States,Massachusetts,Boston,86.43,24.59,2,0,4.39,Critical
+2026-04-30,RET-1023,Technology,Accessories,Logitech MX Dock,Central,United States,Ohio,Columbus,396.59,94.57,1,0.05,18.07,Medium
+2025-11-10,RET-1019,Office Supplies,Storage,Steel Filing Cabinet,East,United States,New Jersey,Newark,318.48,6.17,8,0.3,22.17,High
+2025-12-07,RET-1013,Office Supplies,Storage,Steel Filing Cabinet,Central,United States,Texas,Houston,264.18,74.12,5,0,17.23,Low
+2026-03-01,RET-1021,Office Supplies,Binders,Heavy-Duty Archival Binder,East,United States,New Jersey,Newark,101,30.8,2,0,6.67,Medium
+2026-03-07,RET-1017,Furniture,Tables,Standing Conference Table,West,United States,California,San Francisco,1633.52,-212.54,7,0.3,68.22,Medium
+2025-07-30,RET-1024,Furniture,Tables,Standing Conference Table,South,United States,Florida,Miami,508.58,90.19,2,0,29.61,Low
+2025-11-30,RET-1015,Office Supplies,Appliances,Smart Breakroom Brewer,South,United States,Georgia,Atlanta,90.14,14.58,2,0.15,4.5,High
+2026-10-12,RET-1027,Office Supplies,Appliances,Smart Breakroom Brewer,West,United States,California,San Francisco,167.31,6.01,4,0.3,11.45,Medium
+2026-08-15,RET-1008,Technology,Accessories,Logitech MX Dock,West,United States,Arizona,Phoenix,2137.84,534.43,5,0,103.61,Medium
+2026-09-23,RET-1023,Furniture,Bookcases,Modular Walnut Shelving,East,United States,New Jersey,Newark,1993.5,249.76,7,0,119.25,Low
+2025-12-05,RET-1005,Furniture,Furnishings,Acoustic Desk Divider,West,United States,California,Los Angeles,1551.93,18.29,6,0.15,66.31,Medium
+2026-02-03,RET-1010,Furniture,Furnishings,Acoustic Desk Divider,West,United States,California,San Francisco,1638.73,-110.3,7,0.3,113.68,Low
+2025-07-11,RET-1026,Furniture,Tables,Standing Conference Table,East,United States,New York,New York City,1290.76,-141.85,5,0.3,69.37,Critical
+2026-08-01,RET-1020,Furniture,Bookcases,Modular Walnut Shelving,East,United States,New York,New York City,1091.54,-119.57,6,0.3,63.7,Critical
+2025-07-27,RET-1007,Furniture,Tables,Standing Conference Table,South,United States,Tennessee,Nashville,407.11,-48.47,2,0.3,18.08,Critical
+2025-11-23,RET-1005,Office Supplies,Binders,Heavy-Duty Archival Binder,East,United States,New Jersey,Newark,86.03,11.68,2,0.15,4.24,Low
+2026-06-23,RET-1003,Furniture,Bookcases,Modular Walnut Shelving,Central,United States,Illinois,Chicago,1179.72,-122.98,5,0.3,50.08,Critical
+2025-09-03,RET-1001,Furniture,Chairs,Herman Miller Aeron,East,United States,Massachusetts,Boston,260.42,4.03,1,0.2,18.14,High
+2025-07-30,RET-1002,Furniture,Chairs,Herman Miller Aeron,Central,United States,Minnesota,Minneapolis,705.43,-163.17,3,0.5,28.42,Critical
+2025-12-11,RET-1017,Technology,Accessories,Logitech MX Dock,South,United States,Florida,Miami,1317.3,291.22,4,0.05,70.1,Medium
+2026-10-21,RET-1014,Technology,Accessories,Logitech MX Dock,West,United States,Arizona,Phoenix,319.62,26.87,1,0.2,19.75,Critical
+2025-07-31,RET-1012,Office Supplies,Storage,Steel Filing Cabinet,West,United States,Colorado,Denver,404.58,108.58,8,0,23.11,Critical
+2025-08-18,RET-1021,Office Supplies,Binders,Heavy-Duty Archival Binder,East,United States,Massachusetts,Boston,384.24,55.18,7,0.15,25.32,Medium
+2025-12-22,RET-1030,Furniture,Chairs,Herman Miller Aeron,Central,United States,Ohio,Columbus,1248.89,-265.42,6,0.4,58.45,Low
+2026-08-07,RET-1004,Technology,Accessories,Logitech MX Dock,East,United States,Pennsylvania,Philadelphia,365.21,89.04,1,0,17.17,High
+2026-10-13,RET-1030,Furniture,Tables,Standing Conference Table,South,United States,Georgia,Atlanta,2027.25,0.09,8,0.15,116.1,Medium
+2026-05-14,RET-1016,Furniture,Bookcases,Modular Walnut Shelving,West,United States,California,San Francisco,1721.5,-75.95,6,0.2,107.61,Critical
+2026-04-20,RET-1022,Technology,Accessories,Logitech MX Dock,West,United States,California,Los Angeles,1243.42,166.85,3,0.15,51.56,High
+2026-07-03,RET-1011,Technology,Copiers,Canon ImageClass 450,South,United States,North Carolina,Charlotte,1376.27,248.31,3,0.1,92.08,High
+2026-06-13,RET-1008,Office Supplies,Appliances,Smart Breakroom Brewer,West,United States,Washington,Seattle,322.85,36.09,8,0.2,21.12,Medium
+2025-10-19,RET-1022,Furniture,Chairs,Herman Miller Aeron,West,United States,Arizona,Phoenix,1816.58,267.78,8,0.05,114.32,Critical
+2025-08-22,RET-1020,Office Supplies,Paper,Premium Bright Copy Paper,East,United States,Massachusetts,Boston,186.45,47.7,4,0,7.51,High
+2025-07-18,RET-1012,Furniture,Chairs,Herman Miller Aeron,South,United States,Tennessee,Nashville,365.54,-28.89,2,0.3,21.78,Medium
+2026-01-17,RET-1023,Furniture,Bookcases,Modular Walnut Shelving,East,United States,New York,New York City,1525.97,99.62,7,0.1,62.95,Critical
+2025-07-08,RET-1018,Furniture,Bookcases,Modular Walnut Shelving,Central,United States,Texas,Dallas,209.35,-9.59,1,0.2,9.83,Low
+2025-12-03,RET-1011,Technology,Phones,iPhone 15 Pro Enterprise,West,United States,Colorado,Denver,1741.37,-30.63,6,0.3,75.7,Critical
+2025-12-08,RET-1010,Furniture,Chairs,Herman Miller Aeron,East,United States,Pennsylvania,Philadelphia,1448.69,74.75,7,0.15,69.55,Critical
+2026-05-13,RET-1004,Furniture,Tables,Standing Conference Table,South,United States,Tennessee,Nashville,1578.53,-137.93,6,0.3,101.9,Low
+2025-09-17,RET-1001,Office Supplies,Paper,Premium Bright Copy Paper,Central,United States,Texas,Houston,60.3,12.75,1,0.05,4.05,Low
+2025-11-25,RET-1017,Technology,Phones,iPhone 15 Pro Enterprise,South,United States,Florida,Miami,2665.87,378.09,8,0.1,144.52,Low
+2026-09-09,RET-1003,Technology,Machines,LaserJet Pro Duplex,South,United States,Georgia,Atlanta,2239.08,392.3,7,0.1,124.57,Critical
+2026-09-21,RET-1018,Furniture,Tables,Standing Conference Table,Central,United States,Illinois,Chicago,1061.64,-33.16,4,0.2,43.21,Critical
+2025-10-11,RET-1027,Office Supplies,Appliances,Smart Breakroom Brewer,Central,United States,Illinois,Chicago,267.61,63.75,5,0.1,11.83,High
+2025-12-17,RET-1023,Furniture,Tables,Standing Conference Table,Central,United States,Texas,Houston,481.2,-59.01,2,0.3,26.02,Medium
+2025-08-24,RET-1010,Technology,Phones,iPhone 15 Pro Enterprise,East,United States,New Jersey,Newark,2801.39,493.76,7,0.1,145.77,Critical
+2025-08-01,RET-1028,Office Supplies,Storage,Steel Filing Cabinet,South,United States,Georgia,Atlanta,339.61,64.22,6,0.1,22.54,Medium
+2026-05-03,RET-1015,Furniture,Bookcases,Modular Walnut Shelving,East,United States,New Jersey,Newark,464.11,0.32,2,0.2,19.95,Medium
+2025-12-11,RET-1004,Technology,Phones,iPhone 15 Pro Enterprise,South,United States,North Carolina,Charlotte,1777.74,395.95,5,0.05,122.16,High
+2025-08-28,RET-1012,Technology,Machines,LaserJet Pro Duplex,Central,United States,Texas,Dallas,615.62,65.17,2,0.2,29.88,Critical
+2026-10-05,RET-1015,Office Supplies,Binders,Heavy-Duty Archival Binder,East,United States,New York,New York City,322,3,6,0.3,14.54,High
+2025-08-22,RET-1012,Furniture,Chairs,Herman Miller Aeron,East,United States,New York,New York City,1615.52,123.33,6,0.15,109.44,High
+2025-09-30,RET-1001,Technology,Phones,iPhone 15 Pro Enterprise,West,United States,Colorado,Denver,2866.5,729.4,6,0,153.49,Critical
+2026-10-27,RET-1010,Office Supplies,Storage,Steel Filing Cabinet,Central,United States,Ohio,Columbus,299.02,85.01,6,0,13.11,High
+2026-01-17,RET-1001,Technology,Phones,iPhone 15 Pro Enterprise,West,United States,Arizona,Phoenix,1222.27,232.98,3,0.1,64.98,High
+2025-10-13,RET-1003,Technology,Machines,LaserJet Pro Duplex,East,United States,Pennsylvania,Philadelphia,2606.13,389.27,7,0.1,177.23,Low
+2025-12-12,RET-1003,Office Supplies,Storage,Steel Filing Cabinet,East,United States,Massachusetts,Boston,109.51,30.88,2,0,5.4,Medium
+2025-09-10,RET-1020,Office Supplies,Storage,Steel Filing Cabinet,Central,United States,Texas,Dallas,88.67,4.74,2,0.3,5.29,Medium
+2025-10-19,RET-1006,Technology,Machines,LaserJet Pro Duplex,East,United States,New Jersey,Newark,773.86,-23.6,2,0.3,34.56,Critical
+2026-04-28,RET-1003,Furniture,Bookcases,Modular Walnut Shelving,South,United States,Georgia,Atlanta,799.2,-49.45,3,0.3,51.2,High
+2025-08-07,RET-1031,Technology,Copiers,Canon ImageClass 450,West,United States,Colorado,Denver,1032.55,245.53,3,0,69.87,Medium
+2025-09-06,RET-1012,Technology,Machines,LaserJet Pro Duplex,West,United States,California,Los Angeles,2669.79,552.36,6,0,150.38,Medium
+2025-10-12,RET-1032,Technology,Copiers,Canon ImageClass 450,East,United States,Massachusetts,Boston,1911.85,163.29,6,0.15,129.39,Medium
+2026-04-15,RET-1001,Furniture,Tables,Standing Conference Table,South,United States,Georgia,Atlanta,248.65,9.35,1,0.15,15.58,Critical
+2025-09-01,RET-1015,Office Supplies,Storage,Steel Filing Cabinet,Central,United States,Texas,Houston,172.04,10.23,4,0.3,11.52,Low

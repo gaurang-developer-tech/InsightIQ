@@ -1,0 +1,131 @@
+Order Date,Customer ID,Category,Sub-Category,Product Name,Region,Country,State,City,Sales,Profit,Quantity,Discount,Shipping Cost,Order Priority
+2025-12-07,ECM-2060,Electronics,Audio,Sony WH-1000XM5,East,United States,Pennsylvania,Philadelphia,291.91,49.11,1,0.15,12.62,Medium
+2026-08-07,ECM-2061,Electronics,Audio,Sony WH-1000XM5,West,United States,Arizona,Phoenix,1149.64,192.96,4,0.15,22.75,Medium
+2025-08-19,ECM-2062,Home & Kitchen,Coffee,Precision Espresso Grinder,South,United States,North Carolina,Charlotte,119.15,21.26,1,0.15,13.64,Critical
+2026-08-15,ECM-2063,Electronics,Wearables,Garmin Fenix Sport,South,United States,Florida,Miami,510.8,83.38,2,0.1,18.79,Medium
+2025-09-12,ECM-2064,Apparel,Outerwear,All-Weather Technical Shell,West,United States,Arizona,Phoenix,341.49,98.19,3,0,20.54,High
+2026-09-05,ECM-2065,Home & Kitchen,Bedding,Organic Percale Sheet Set,Central,United States,Texas,Dallas,835.69,37.39,5,0.25,25.74,Medium
+2025-08-13,ECM-2066,Apparel,Footwear,Merino Running Sneaker,West,United States,California,Los Angeles,91.99,8.8,1,0.25,13.13,Critical
+2026-07-25,ECM-2067,Electronics,Smart Home,Nest Thermostat Pro,West,United States,Washington,Seattle,901.57,123.58,3,0.2,23.32,Medium
+2026-07-15,ECM-2068,Electronics,Smart Home,Nest Thermostat Pro,Central,United States,Illinois,Chicago,341.56,82.22,1,0,15.44,Low
+2026-03-19,ECM-2069,Apparel,Footwear,Merino Running Sneaker,West,United States,Washington,Seattle,210.74,11.46,2,0.25,15.88,Medium
+2025-09-30,ECM-2070,Electronics,Audio,Sony WH-1000XM5,West,United States,Washington,Seattle,613.83,137.82,2,0.1,20.6,Critical
+2026-05-29,ECM-2071,Electronics,Audio,Sony WH-1000XM5,West,United States,California,Los Angeles,363.78,30.04,1,0.2,15.79,High
+2025-08-09,ECM-2072,Beauty,Skincare,Vitamin C Barrier Serum,West,United States,California,San Francisco,298.31,75.07,3,0,22.07,Medium
+2025-10-24,ECM-2073,Electronics,Audio,Sony WH-1000XM5,West,United States,Washington,Seattle,1374.4,93.63,5,0.25,28.24,High
+2025-12-22,ECM-2074,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,Central,United States,Ohio,Columbus,241.16,31.78,2,0.15,16.08,Medium
+2025-12-15,ECM-2075,Apparel,Activewear,Compression Training Kit,Central,United States,Texas,Dallas,309.94,79.79,3,0,24.04,Medium
+2026-01-05,ECM-2076,Apparel,Outerwear,All-Weather Technical Shell,West,United States,Arizona,Phoenix,271.33,11.26,3,0.25,23.84,High
+2025-09-10,ECM-2077,Apparel,Outerwear,All-Weather Technical Shell,South,United States,Georgia,Atlanta,157.16,18.76,2,0.15,20.44,High
+2025-10-16,ECM-2078,Apparel,Footwear,Merino Running Sneaker,South,United States,Florida,Miami,367.29,71.76,5,0.1,30.01,Medium
+2026-04-29,ECM-2079,Beauty,Skincare,Vitamin C Barrier Serum,South,United States,North Carolina,Charlotte,418.18,120.15,5,0,29.46,Low
+2025-12-25,ECM-2080,Apparel,Activewear,Compression Training Kit,South,United States,Florida,Miami,82.09,7.41,1,0.2,13.93,Medium
+2026-01-17,ECM-2081,Home & Kitchen,Bedding,Organic Percale Sheet Set,East,United States,New York,New York City,736.46,202.3,4,0,25.89,Low
+2025-10-28,ECM-2082,Home & Kitchen,Bedding,Organic Percale Sheet Set,East,United States,Pennsylvania,Philadelphia,167.55,13.37,1,0.2,15.2,Medium
+2025-08-21,ECM-2083,Electronics,Wearables,Garmin Fenix Sport,West,United States,California,Los Angeles,939.54,128.8,3,0.15,22.09,Medium
+2026-08-18,ECM-2004,Home & Kitchen,Bedding,Organic Percale Sheet Set,West,United States,Arizona,Phoenix,173.31,39.66,1,0,17.39,Low
+2026-05-23,ECM-2001,Apparel,Outerwear,All-Weather Technical Shell,East,United States,Pennsylvania,Philadelphia,257.79,38.87,3,0.15,23.83,High
+2026-01-09,ECM-2027,Electronics,Audio,Sony WH-1000XM5,East,United States,Massachusetts,Boston,716.88,104.7,2,0.2,19.76,Medium
+2026-02-17,ECM-2009,Apparel,Outerwear,All-Weather Technical Shell,West,United States,California,Los Angeles,106.54,9.4,1,0.2,17.46,Medium
+2026-08-09,ECM-2033,Home & Kitchen,Bedding,Organic Percale Sheet Set,East,United States,New Jersey,Newark,269.64,22.21,2,0.2,18.02,High
+2026-01-01,ECM-2013,Apparel,Outerwear,All-Weather Technical Shell,South,United States,Florida,Miami,214.29,22.17,2,0.25,19.63,Low
+2026-03-02,ECM-2018,Apparel,Activewear,Compression Training Kit,West,United States,California,San Francisco,554.99,43.44,5,0.25,26.89,High
+2026-11-03,ECM-2022,Apparel,Footwear,Merino Running Sneaker,Central,United States,Illinois,Chicago,457.22,124.15,4,0,22.07,Medium
+2025-10-27,ECM-2002,Beauty,Haircare,Ionic Travel Dryer,South,United States,North Carolina,Charlotte,291.82,48.76,3,0.15,20.62,Low
+2025-11-04,ECM-2023,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,West,United States,Arizona,Phoenix,628.6,126.5,4,0.1,24.96,Medium
+2026-03-21,ECM-2011,Beauty,Haircare,Ionic Travel Dryer,Central,United States,Ohio,Columbus,78.3,8.62,1,0.2,12.19,Medium
+2026-02-20,ECM-2016,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,East,United States,New Jersey,Newark,663.77,175.86,4,0,25.72,High
+2026-02-20,ECM-2004,Electronics,Wearables,Garmin Fenix Sport,South,United States,Tennessee,Nashville,1326.75,377.95,5,0,30.22,Medium
+2026-05-24,ECM-2015,Home & Kitchen,Coffee,Precision Espresso Grinder,Central,United States,Texas,Houston,919.91,166.64,5,0.15,29.19,High
+2026-02-09,ECM-2010,Electronics,Wearables,Garmin Fenix Sport,West,United States,Arizona,Phoenix,481.05,64.62,2,0.2,17.34,High
+2025-12-09,ECM-2006,Beauty,Skincare,Vitamin C Barrier Serum,South,United States,Georgia,Atlanta,234.82,19.34,3,0.2,20.16,High
+2026-07-08,ECM-2001,Home & Kitchen,Coffee,Precision Espresso Grinder,East,United States,Massachusetts,Boston,548.66,132.32,3,0,24.41,Medium
+2025-09-20,ECM-2033,Electronics,Wearables,Garmin Fenix Sport,Central,United States,Texas,Dallas,1693.75,494.08,5,0,27.27,Medium
+2026-10-11,ECM-2005,Beauty,Skincare,Vitamin C Barrier Serum,South,United States,Tennessee,Nashville,487.06,114.42,5,0,28.6,High
+2026-05-10,ECM-2005,Apparel,Outerwear,All-Weather Technical Shell,East,United States,Pennsylvania,Philadelphia,326.63,83.84,3,0,19.31,Medium
+2025-08-01,ECM-2003,Electronics,Smart Home,Nest Thermostat Pro,East,United States,New York,New York City,282.75,73.58,1,0,12.92,High
+2025-12-17,ECM-2029,Beauty,Haircare,Ionic Travel Dryer,West,United States,Washington,Seattle,193.14,32.42,2,0.15,17.86,High
+2026-02-25,ECM-2031,Apparel,Footwear,Merino Running Sneaker,South,United States,Florida,Miami,339.75,52.33,3,0.1,22.48,Medium
+2025-08-12,ECM-2017,Home & Kitchen,Coffee,Precision Espresso Grinder,East,United States,New Jersey,Newark,169.77,47.31,1,0,12.84,Critical
+2026-10-15,ECM-2024,Beauty,Skincare,Vitamin C Barrier Serum,Central,United States,Minnesota,Minneapolis,181.98,44.38,2,0,15.78,Low
+2026-09-03,ECM-2027,Beauty,Haircare,Ionic Travel Dryer,East,United States,Massachusetts,Boston,445.1,45.43,5,0.2,25.91,Medium
+2025-08-20,ECM-2004,Electronics,Audio,Sony WH-1000XM5,South,United States,North Carolina,Charlotte,345.14,36.94,1,0.25,16.8,Critical
+2026-07-21,ECM-2031,Beauty,Skincare,Vitamin C Barrier Serum,South,United States,Florida,Miami,103.11,26,1,0,15.28,Low
+2026-07-06,ECM-2004,Electronics,Audio,Sony WH-1000XM5,Central,United States,Texas,Dallas,371.68,94.69,1,0,15.94,Medium
+2026-01-24,ECM-2019,Home & Kitchen,Bedding,Organic Percale Sheet Set,South,United States,Florida,Miami,532.27,86.85,3,0.15,19.33,Critical
+2026-02-01,ECM-2014,Home & Kitchen,Bedding,Organic Percale Sheet Set,East,United States,New Jersey,Newark,645.21,135.18,4,0.1,23.9,Critical
+2026-01-07,ECM-2031,Apparel,Activewear,Compression Training Kit,East,United States,Pennsylvania,Philadelphia,165.23,8.07,2,0.25,19.18,Low
+2025-10-18,ECM-2030,Beauty,Skincare,Vitamin C Barrier Serum,East,United States,New York,New York City,403.4,43.24,4,0.2,26.88,Medium
+2026-03-05,ECM-2003,Apparel,Activewear,Compression Training Kit,Central,United States,Texas,Houston,296.46,88.79,3,0,19.1,High
+2026-06-01,ECM-2016,Electronics,Wearables,Garmin Fenix Sport,East,United States,Pennsylvania,Philadelphia,302.64,83.61,1,0,13.68,Critical
+2026-08-12,ECM-2003,Beauty,Haircare,Ionic Travel Dryer,Central,United States,Illinois,Chicago,194.83,13.13,2,0.25,16.24,Medium
+2026-05-01,ECM-2022,Home & Kitchen,Coffee,Precision Espresso Grinder,South,United States,Florida,Miami,622.26,138.22,5,0,31.22,Medium
+2026-03-16,ECM-2026,Beauty,Haircare,Ionic Travel Dryer,South,United States,Tennessee,Nashville,78.72,23.13,1,0,16.88,Medium
+2026-02-20,ECM-2034,Home & Kitchen,Bedding,Organic Percale Sheet Set,West,United States,California,San Francisco,513.83,86.45,4,0.15,27.3,Medium
+2026-02-05,ECM-2023,Home & Kitchen,Bedding,Organic Percale Sheet Set,South,United States,Georgia,Atlanta,560.22,127.99,4,0,25.38,Low
+2026-06-03,ECM-2034,Beauty,Haircare,Ionic Travel Dryer,West,United States,Arizona,Phoenix,103.1,17.56,1,0.1,16.4,Low
+2026-05-24,ECM-2009,Apparel,Footwear,Merino Running Sneaker,Central,United States,Texas,Houston,544.51,155.93,5,0,26.66,Medium
+2026-08-08,ECM-2001,Apparel,Activewear,Compression Training Kit,East,United States,New York,New York City,309.7,53.16,3,0.15,20.74,Medium
+2026-07-07,ECM-2028,Electronics,Wearables,Garmin Fenix Sport,South,United States,Georgia,Atlanta,1367.33,368.62,4,0,27.92,Medium
+2026-03-02,ECM-2031,Home & Kitchen,Bedding,Organic Percale Sheet Set,East,United States,New Jersey,Newark,156.58,44.97,1,0,13.26,Critical
+2026-08-17,ECM-2026,Beauty,Haircare,Ionic Travel Dryer,South,United States,North Carolina,Charlotte,190.75,24.77,2,0.2,18.37,Medium
+2025-08-25,ECM-2010,Electronics,Audio,Sony WH-1000XM5,South,United States,North Carolina,Charlotte,747.58,54.5,2,0.25,15.98,Medium
+2026-03-19,ECM-2019,Electronics,Smart Home,Nest Thermostat Pro,Central,United States,Texas,Houston,1451.43,110.78,5,0.2,29.69,Low
+2026-01-21,ECM-2011,Beauty,Skincare,Vitamin C Barrier Serum,West,United States,California,Los Angeles,456.04,49.18,5,0.25,29.68,Medium
+2026-04-29,ECM-2017,Beauty,Haircare,Ionic Travel Dryer,Central,United States,Ohio,Columbus,287.63,78.34,4,0,26.01,Critical
+2026-09-25,ECM-2022,Apparel,Footwear,Merino Running Sneaker,East,United States,Massachusetts,Boston,521.85,82.22,5,0.15,29.07,Medium
+2026-05-05,ECM-2029,Beauty,Skincare,Vitamin C Barrier Serum,East,United States,New York,New York City,87.93,19.8,1,0.1,12.15,Low
+2025-08-05,ECM-2029,Beauty,Skincare,Vitamin C Barrier Serum,Central,United States,Texas,Houston,516.08,137.32,5,0,31.19,Critical
+2025-09-18,ECM-2027,Beauty,Haircare,Ionic Travel Dryer,Central,United States,Illinois,Chicago,349.01,39.27,4,0.25,24.78,Low
+2025-09-13,ECM-2008,Apparel,Footwear,Merino Running Sneaker,East,United States,New Jersey,Newark,388.83,17.66,4,0.25,23.3,Low
+2026-10-28,ECM-2011,Beauty,Skincare,Vitamin C Barrier Serum,East,United States,New Jersey,Newark,111.73,28.89,1,0,17.49,Critical
+2025-10-26,ECM-2016,Home & Kitchen,Coffee,Precision Espresso Grinder,Central,United States,Texas,Dallas,295.17,14.6,2,0.25,19.61,Medium
+2025-09-18,ECM-2014,Beauty,Skincare,Vitamin C Barrier Serum,South,United States,Florida,Miami,92.42,11.68,1,0.15,13.67,Critical
+2026-06-22,ECM-2001,Beauty,Skincare,Vitamin C Barrier Serum,West,United States,Arizona,Phoenix,113.64,12.44,1,0.2,17.33,High
+2026-04-12,ECM-2006,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,East,United States,New Jersey,Newark,167.79,13.4,1,0.25,15.81,Medium
+2026-08-09,ECM-2019,Apparel,Activewear,Compression Training Kit,Central,United States,Texas,Dallas,320.88,37.92,3,0.15,23.69,Medium
+2026-07-23,ECM-2019,Electronics,Wearables,Garmin Fenix Sport,East,United States,New York,New York City,302.85,35.86,1,0.2,14.15,Critical
+2026-07-04,ECM-2022,Apparel,Outerwear,All-Weather Technical Shell,East,United States,New York,New York City,428.65,49.28,4,0.2,24.26,Low
+2025-11-14,ECM-2034,Apparel,Activewear,Compression Training Kit,South,United States,Georgia,Atlanta,171.41,46.02,2,0,17.22,Low
+2026-08-03,ECM-2017,Beauty,Haircare,Ionic Travel Dryer,East,United States,Massachusetts,Boston,547.62,92.09,5,0.1,26.19,Medium
+2026-05-22,ECM-2014,Apparel,Activewear,Compression Training Kit,South,United States,Florida,Miami,74.95,16.53,1,0,15.24,High
+2025-11-29,ECM-2033,Beauty,Skincare,Vitamin C Barrier Serum,South,United States,Tennessee,Nashville,457.4,24.82,4,0.25,26.31,Medium
+2026-08-13,ECM-2007,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,East,United States,New York,New York City,706.45,95.14,4,0.2,27.94,Medium
+2025-09-13,ECM-2002,Electronics,Wearables,Garmin Fenix Sport,Central,United States,Minnesota,Minneapolis,1319.1,182.14,4,0.15,26.57,Medium
+2026-06-07,ECM-2022,Beauty,Skincare,Vitamin C Barrier Serum,South,United States,North Carolina,Charlotte,315.21,21.19,4,0.25,27.16,Medium
+2026-01-23,ECM-2027,Apparel,Footwear,Merino Running Sneaker,East,United States,Massachusetts,Boston,196.15,9.81,2,0.25,16.42,Medium
+2026-08-26,ECM-2005,Apparel,Activewear,Compression Training Kit,East,United States,New Jersey,Newark,454.94,130.43,4,0,26.44,Low
+2026-05-27,ECM-2018,Beauty,Haircare,Ionic Travel Dryer,West,United States,California,Los Angeles,210.69,25.33,2,0.2,18.53,Medium
+2025-09-02,ECM-2016,Electronics,Audio,Sony WH-1000XM5,West,United States,California,Los Angeles,750.91,202.98,3,0,20.43,Medium
+2026-11-19,ECM-2017,Beauty,Skincare,Vitamin C Barrier Serum,West,United States,Washington,Seattle,493.87,87.9,5,0.1,27.37,Critical
+2026-06-06,ECM-2007,Home & Kitchen,Bedding,Organic Percale Sheet Set,West,United States,Colorado,Denver,177.43,28,1,0.15,12.11,Low
+2025-09-22,ECM-2001,Home & Kitchen,Bedding,Organic Percale Sheet Set,West,United States,California,Los Angeles,883.89,130.52,5,0.15,26.21,Medium
+2025-12-31,ECM-2001,Electronics,Smart Home,Nest Thermostat Pro,West,United States,California,San Francisco,1341.04,152.98,5,0.15,29.03,Low
+2026-10-04,ECM-2009,Beauty,Skincare,Vitamin C Barrier Serum,East,United States,New York,New York City,310.74,36.73,4,0.15,25.94,Medium
+2025-12-28,ECM-2013,Electronics,Wearables,Garmin Fenix Sport,South,United States,Tennessee,Nashville,1276.72,98.39,5,0.2,25.8,Low
+2025-09-11,ECM-2018,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,South,United States,North Carolina,Charlotte,700.3,129.65,4,0.1,26.8,Critical
+2025-08-04,ECM-2008,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,South,United States,Tennessee,Nashville,690.66,175.63,5,0,30.51,Medium
+2026-05-27,ECM-2022,Apparel,Activewear,Compression Training Kit,Central,United States,Texas,Dallas,224.21,12.09,2,0.25,17.98,Critical
+2026-03-19,ECM-2025,Beauty,Skincare,Vitamin C Barrier Serum,Central,United States,Ohio,Columbus,314.87,20.36,3,0.25,20.02,Critical
+2026-09-05,ECM-2004,Beauty,Skincare,Vitamin C Barrier Serum,West,United States,Arizona,Phoenix,385.18,37,4,0.25,23.11,Medium
+2026-09-07,ECM-2012,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,East,United States,New Jersey,Newark,898.14,112.43,5,0.15,25.61,Critical
+2026-02-22,ECM-2011,Apparel,Footwear,Merino Running Sneaker,South,United States,Georgia,Atlanta,319.95,49.43,3,0.1,23.09,High
+2026-01-30,ECM-2035,Electronics,Smart Home,Nest Thermostat Pro,West,United States,Washington,Seattle,756.74,189.68,3,0,20.03,Low
+2025-12-27,ECM-2011,Home & Kitchen,Bedding,Organic Percale Sheet Set,West,United States,California,Los Angeles,278.11,53.85,2,0.1,15.79,Critical
+2026-04-23,ECM-2002,Apparel,Activewear,Compression Training Kit,South,United States,Tennessee,Nashville,534.56,108.2,5,0.1,25.89,Medium
+2025-11-06,ECM-2006,Electronics,Smart Home,Nest Thermostat Pro,East,United States,Massachusetts,Boston,252.04,63.17,1,0,13.19,Critical
+2026-07-25,ECM-2007,Beauty,Haircare,Ionic Travel Dryer,West,United States,California,San Francisco,197.13,53.23,2,0,18.96,Medium
+2025-09-10,ECM-2002,Apparel,Activewear,Compression Training Kit,Central,United States,Texas,Dallas,109.71,12.69,1,0.2,17.35,Medium
+2026-09-22,ECM-2005,Apparel,Activewear,Compression Training Kit,Central,United States,Texas,Dallas,205.98,34.21,2,0.1,15.34,Critical
+2026-02-23,ECM-2014,Apparel,Footwear,Merino Running Sneaker,West,United States,Washington,Seattle,157.15,41.03,2,0,20.71,Medium
+2026-07-31,ECM-2003,Home & Kitchen,Cookware,Tri-Ply Stainless Skillet,West,United States,Colorado,Denver,629.84,167.42,5,0,27.47,Low
+2025-12-14,ECM-2030,Electronics,Smart Home,Nest Thermostat Pro,Central,United States,Minnesota,Minneapolis,1144.89,306.51,4,0,26.37,Medium
+2026-02-13,ECM-2026,Electronics,Wearables,Garmin Fenix Sport,South,United States,Florida,Miami,281.63,43.88,1,0.15,14.04,Medium
+2025-09-23,ECM-2023,Electronics,Audio,Sony WH-1000XM5,South,United States,Georgia,Atlanta,652.31,73.02,2,0.2,20.65,Medium
+2026-11-13,ECM-2023,Electronics,Audio,Sony WH-1000XM5,Central,United States,Texas,Houston,566.88,151.86,2,0,18.31,Medium
+2026-04-04,ECM-2003,Home & Kitchen,Coffee,Precision Espresso Grinder,West,United States,California,Los Angeles,440.43,46.71,3,0.2,20.08,Medium
+2026-06-08,ECM-2009,Home & Kitchen,Coffee,Precision Espresso Grinder,East,United States,New Jersey,Newark,185.43,22.55,1,0.2,12.24,Medium
+2026-07-04,ECM-2012,Apparel,Outerwear,All-Weather Technical Shell,West,United States,Colorado,Denver,144.01,36.21,2,0,20.25,High
+2025-12-11,ECM-2021,Home & Kitchen,Coffee,Precision Espresso Grinder,South,United States,North Carolina,Charlotte,418.55,82.09,3,0.1,20.03,Low
+2026-08-28,ECM-2017,Electronics,Audio,Sony WH-1000XM5,East,United States,New Jersey,Newark,1366.47,246.85,4,0.1,25.01,Medium
+2026-09-12,ECM-2034,Electronics,Smart Home,Nest Thermostat Pro,South,United States,Florida,Miami,1840.24,218.84,5,0.15,30.53,Low

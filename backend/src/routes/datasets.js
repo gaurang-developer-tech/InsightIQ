@@ -26,6 +26,20 @@ router.post('/', authenticate, datasetController.create);
 router.get('/', authenticate, datasetController.list);
 
 /**
+ * GET /api/v1/datasets/samples
+ * @description List built-in downloadable sample CSV datasets
+ * @auth Required
+ */
+router.get('/samples', authenticate, datasetController.getSamples);
+
+/**
+ * GET /api/v1/datasets/samples/:filename
+ * @description Download a built-in sample CSV dataset
+ * @auth Required
+ */
+router.get('/samples/:filename', authenticate, datasetController.downloadSample);
+
+/**
  * GET /api/v1/datasets/:datasetId
  * @description Get dataset with profile, validation issues, and versions
  * @auth Required

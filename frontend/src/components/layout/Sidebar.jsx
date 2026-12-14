@@ -77,7 +77,7 @@ export default function Sidebar({ onClose }) {
 
   return (
     <aside
-      className={`relative flex flex-col shrink-0 h-screen z-20 transition-all duration-300 ${
+      className={`relative flex flex-col shrink-0 h-screen max-h-screen overflow-hidden z-20 transition-all duration-300 ${
         collapsed ? 'w-20' : 'w-64'
       }`}
       style={{ background: 'var(--bg-sidebar)', borderRight: '1px solid var(--border)' }}
@@ -117,7 +117,7 @@ export default function Sidebar({ onClose }) {
       </div>
 
       {/* Grouped Navigation */}
-      <nav className="flex-1 px-2.5 py-4 space-y-5 overflow-y-auto">
+      <nav className="flex-1 min-h-0 px-2.5 py-3 space-y-4 overflow-y-auto">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>
             {!collapsed ? (
@@ -164,7 +164,7 @@ export default function Sidebar({ onClose }) {
       </nav>
 
       {/* User + Settings + Logout */}
-      <div className="border-t border-slate-800 p-2.5 space-y-1 shrink-0">
+      <div className="border-t border-slate-800 px-2.5 py-2 space-y-1 shrink-0 bg-slate-950/30">
         {user && (
           <div
             className={`flex items-center ${
@@ -224,12 +224,12 @@ export default function Sidebar({ onClose }) {
         </button>
 
         {!collapsed && (
-          <div className="pt-1.5 pb-0.5 text-center">
+          <div className="pt-1 pb-1 text-center">
             <a
               href="/architecture"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[10px] text-slate-600 hover:text-slate-400 hover:underline transition-all"
+              className="inline-block text-[11px] text-slate-400 hover:text-slate-200 hover:underline transition-all"
             >
               Project Architecture
             </a>

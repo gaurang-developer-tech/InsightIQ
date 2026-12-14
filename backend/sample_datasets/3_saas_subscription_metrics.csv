@@ -1,0 +1,121 @@
+Order Date,Customer ID,Category,Sub-Category,Product Name,Region,Country,State,City,Sales,Profit,Quantity,Discount,Shipping Cost,Order Priority
+2025-10-28,SAAS-3050,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,East,United States,New Jersey,Newark,3185,2442.5,49,0,0,High
+2025-08-27,SAAS-3051,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,South,United States,Florida,Miami,2990,2255.94,46,0,0,Medium
+2025-09-07,SAAS-3052,API Platform,High-Throughput API,Streaming Ingestion Tier,South,United States,Florida,Miami,456,303.26,19,0.2,0,High
+2026-01-18,SAAS-3053,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,West,United States,Arizona,Phoenix,1690,1211.44,26,0,0,Critical
+2026-02-18,SAAS-3054,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,California,San Francisco,2164.5,1469.63,37,0.1,0,Critical
+2025-10-02,SAAS-3055,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,South,United States,Florida,Miami,5248.75,3837.89,85,0.05,0,Critical
+2025-09-07,SAAS-3056,API Platform,Dedicated Compute,Private VPC Runner,West,United States,California,Los Angeles,552,354.52,23,0.2,0,Critical
+2025-10-20,SAAS-3057,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Ohio,Columbus,351,243.3,13,0.1,0,Medium
+2026-08-11,SAAS-3058,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,Arizona,Phoenix,912,645.56,32,0.05,0,Medium
+2026-11-22,SAAS-3059,API Platform,High-Throughput API,Streaming Ingestion Tier,East,United States,Pennsylvania,Philadelphia,783,562.69,29,0.1,0,High
+2026-10-04,SAAS-3060,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,West,United States,California,San Francisco,907.2,616.27,27,0.2,0,Critical
+2026-08-04,SAAS-3061,Analytics Add-On,AI Copilot,Predictive Forecasting Module,East,United States,Pennsylvania,Philadelphia,1117.2,835.19,28,0.05,0,Critical
+2026-04-17,SAAS-3022,Analytics Add-On,AI Copilot,Predictive Forecasting Module,Central,United States,Minnesota,Minneapolis,252,182.57,6,0,0,High
+2026-01-22,SAAS-3004,Analytics Add-On,AI Copilot,Predictive Forecasting Module,Central,United States,Texas,Dallas,1276.8,952.01,32,0.05,0,Critical
+2026-06-29,SAAS-3006,Analytics Add-On,AI Copilot,Predictive Forecasting Module,South,United States,Florida,Miami,294,215.22,7,0,0,Medium
+2026-04-14,SAAS-3025,API Platform,Dedicated Compute,Private VPC Runner,West,United States,California,San Francisco,756,521.08,28,0.1,0,High
+2026-01-06,SAAS-3009,Analytics Add-On,AI Copilot,Predictive Forecasting Module,Central,United States,Texas,Dallas,319.2,229.69,8,0.05,0,Critical
+2026-10-23,SAAS-3001,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Texas,Dallas,210,152.76,7,0,0,Medium
+2026-10-29,SAAS-3026,API Platform,Dedicated Compute,Private VPC Runner,South,United States,Tennessee,Nashville,712.5,511.87,25,0.05,0,Critical
+2025-11-15,SAAS-3018,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,Central,United States,Texas,Houston,2990,2203.43,46,0,0,Critical
+2026-04-28,SAAS-3005,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,East,United States,New York,New York City,4420,2887.59,85,0.2,0,Medium
+2026-03-17,SAAS-3021,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,South,United States,North Carolina,Charlotte,571.2,385.05,17,0.2,0,Medium
+2026-04-25,SAAS-3028,API Platform,Dedicated Compute,Private VPC Runner,South,United States,Florida,Miami,627,434.79,22,0.05,0,Critical
+2025-08-22,SAAS-3002,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,East,United States,Massachusetts,Boston,2574,1750.4,44,0.1,0,High
+2025-12-16,SAAS-3004,API Platform,High-Throughput API,Streaming Ingestion Tier,East,United States,Massachusetts,Boston,990,704.02,33,0,0,High
+2026-11-09,SAAS-3010,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,Colorado,Denver,540,384.16,20,0.1,0,Critical
+2026-03-27,SAAS-3009,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,West,United States,Washington,Seattle,4088.5,2853.44,74,0.15,0,High
+2025-09-08,SAAS-3028,API Platform,Dedicated Compute,Private VPC Runner,Central,United States,Illinois,Chicago,729,513.45,27,0.1,0,Critical
+2026-06-15,SAAS-3001,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,California,Los Angeles,382.5,261.15,15,0.15,0,High
+2025-08-10,SAAS-3011,Analytics Add-On,AI Copilot,Predictive Forecasting Module,South,United States,Tennessee,Nashville,588,419.25,14,0,0,High
+2025-09-13,SAAS-3015,API Platform,High-Throughput API,Streaming Ingestion Tier,East,United States,Massachusetts,Boston,1020,746.56,34,0,0,Critical
+2025-11-24,SAAS-3018,API Platform,Dedicated Compute,Private VPC Runner,South,United States,Florida,Miami,408,261.5,17,0.2,0,High
+2025-10-21,SAAS-3027,API Platform,Dedicated Compute,Private VPC Runner,East,United States,Massachusetts,Boston,810,620.16,27,0,0,Critical
+2026-04-16,SAAS-3028,API Platform,High-Throughput API,Streaming Ingestion Tier,South,United States,North Carolina,Charlotte,199.5,138.91,7,0.05,0,High
+2025-08-30,SAAS-3004,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,East,United States,New Jersey,Newark,4316,2764.05,83,0.2,0,Medium
+2025-08-04,SAAS-3011,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,Central,United States,Ohio,Columbus,4615,3318.6,71,0,0,High
+2026-07-19,SAAS-3024,API Platform,High-Throughput API,Streaming Ingestion Tier,East,United States,New York,New York City,900,650.41,30,0,0,Critical
+2025-08-17,SAAS-3015,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,Arizona,Phoenix,142.5,102.9,5,0.05,0,High
+2026-05-20,SAAS-3025,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,East,United States,Massachusetts,Boston,2145,1614.3,33,0,0,Medium
+2025-09-29,SAAS-3010,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,Washington,Seattle,180,133.68,6,0,0,Medium
+2026-02-07,SAAS-3010,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,East,United States,New York,New York City,678.3,483.82,17,0.05,0,Critical
+2026-11-05,SAAS-3002,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,Arizona,Phoenix,3159,2205.01,54,0.1,0,Critical
+2026-09-30,SAAS-3012,Analytics Add-On,AI Copilot,Predictive Forecasting Module,Central,United States,Illinois,Chicago,1218,895.14,29,0,0,High
+2026-09-27,SAAS-3011,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,West,United States,Washington,Seattle,1260,945.59,30,0,0,Critical
+2025-10-03,SAAS-3027,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,Central,United States,Texas,Houston,2983.5,2083.55,54,0.15,0,Medium
+2026-06-19,SAAS-3001,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,Colorado,Denver,3380,2520.33,52,0,0,Critical
+2026-10-15,SAAS-3021,API Platform,High-Throughput API,Streaming Ingestion Tier,East,United States,New Jersey,Newark,427.5,298.42,15,0.05,0,Medium
+2025-11-10,SAAS-3021,Analytics Add-On,AI Copilot,Predictive Forecasting Module,South,United States,Georgia,Atlanta,837.9,603.47,21,0.05,0,Medium
+2026-01-16,SAAS-3001,API Platform,High-Throughput API,Streaming Ingestion Tier,East,United States,New York,New York City,270,194.14,9,0,0,Critical
+2025-12-25,SAAS-3026,Analytics Add-On,AI Copilot,Predictive Forecasting Module,East,United States,Massachusetts,Boston,420,307.22,10,0,0,Critical
+2026-06-23,SAAS-3002,API Platform,Dedicated Compute,Private VPC Runner,West,United States,California,Los Angeles,768,489.5,32,0.2,0,Critical
+2025-09-10,SAAS-3013,API Platform,Dedicated Compute,Private VPC Runner,East,United States,Pennsylvania,Philadelphia,360,257.89,12,0,0,Medium
+2026-10-27,SAAS-3027,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,Colorado,Denver,5460,4199.49,84,0,0,Medium
+2026-07-12,SAAS-3014,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Texas,Dallas,144,92.36,6,0.2,0,Critical
+2026-04-28,SAAS-3017,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,East,United States,Pennsylvania,Philadelphia,3705,2768.72,57,0,0,High
+2025-07-06,SAAS-3002,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,East,United States,Pennsylvania,Philadelphia,3458,2426.03,56,0.05,0,High
+2026-05-03,SAAS-3009,API Platform,Dedicated Compute,Private VPC Runner,West,United States,California,Los Angeles,480,365.45,16,0,0,Medium
+2026-01-20,SAAS-3026,API Platform,Dedicated Compute,Private VPC Runner,Central,United States,Texas,Houston,594,427.28,22,0.1,0,High
+2025-08-26,SAAS-3025,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Ohio,Columbus,690,530.89,23,0,0,Medium
+2026-05-15,SAAS-3001,Analytics Add-On,AI Copilot,Predictive Forecasting Module,Central,United States,Minnesota,Minneapolis,856.8,592.95,24,0.15,0,Medium
+2026-05-10,SAAS-3002,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,Arizona,Phoenix,513,373.07,19,0.1,0,High
+2026-01-11,SAAS-3020,Analytics Add-On,AI Copilot,Predictive Forecasting Module,West,United States,Colorado,Denver,963.9,664.25,27,0.15,0,Critical
+2026-11-10,SAAS-3007,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,South,United States,Tennessee,Nashville,2457,1705.84,42,0.1,0,High
+2026-02-19,SAAS-3008,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,South,United States,Georgia,Atlanta,2808,1955.82,48,0.1,0,Medium
+2026-07-07,SAAS-3001,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,Central,United States,Minnesota,Minneapolis,3900,2850.58,60,0,0,Critical
+2026-09-20,SAAS-3010,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,South,United States,Georgia,Atlanta,3965,2857.41,61,0,0,Medium
+2026-03-08,SAAS-3016,API Platform,Dedicated Compute,Private VPC Runner,West,United States,California,Los Angeles,382.5,251.33,15,0.15,0,High
+2026-11-14,SAAS-3021,API Platform,High-Throughput API,Streaming Ingestion Tier,South,United States,North Carolina,Charlotte,484.5,358.05,17,0.05,0,Medium
+2026-02-16,SAAS-3003,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,Arizona,Phoenix,324,232.15,12,0.1,0,High
+2026-05-13,SAAS-3003,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,Colorado,Denver,4507.75,3242.8,73,0.05,0,High
+2025-10-29,SAAS-3001,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,South,United States,Tennessee,Nashville,4137.25,2924.33,67,0.05,0,Medium
+2026-07-15,SAAS-3019,API Platform,High-Throughput API,Streaming Ingestion Tier,South,United States,North Carolina,Charlotte,630,469.58,21,0,0,Critical
+2026-05-29,SAAS-3026,Analytics Add-On,AI Copilot,Predictive Forecasting Module,West,United States,Arizona,Phoenix,772.8,532.79,23,0.2,0,Critical
+2025-09-19,SAAS-3004,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Texas,Dallas,783,563.57,29,0.1,0,Medium
+2025-08-04,SAAS-3002,Analytics Add-On,AI Copilot,Predictive Forecasting Module,South,United States,Tennessee,Nashville,798,582.23,19,0,0,Medium
+2025-11-06,SAAS-3009,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,East,United States,New Jersey,Newark,4507.75,3306.72,73,0.05,0,Critical
+2026-02-25,SAAS-3016,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,South,United States,Georgia,Atlanta,294,220.85,7,0,0,Medium
+2026-09-14,SAAS-3001,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,South,United States,North Carolina,Charlotte,840,606.81,20,0,0,Critical
+2026-02-04,SAAS-3017,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,East,United States,New York,New York City,252,192.86,6,0,0,Critical
+2026-06-16,SAAS-3002,Analytics Add-On,AI Copilot,Predictive Forecasting Module,South,United States,North Carolina,Charlotte,436.8,282.91,13,0.2,0,High
+2026-03-28,SAAS-3020,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,Central,United States,Ohio,Columbus,4013.75,3003.55,65,0.05,0,High
+2026-08-25,SAAS-3027,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,South,United States,Florida,Miami,5980,4275.17,92,0,0,High
+2026-11-14,SAAS-3005,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,South,United States,Florida,Miami,1768,1199.11,32,0.15,0,Medium
+2026-02-01,SAAS-3002,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,Central,United States,Texas,Houston,642.6,434.23,18,0.15,0,Critical
+2026-03-06,SAAS-3020,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,California,Los Angeles,1625,1193.75,25,0,0,Medium
+2026-03-11,SAAS-3028,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,West,United States,California,San Francisco,2600,1863.35,40,0,0,High
+2026-04-09,SAAS-3018,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Texas,Dallas,837,570.34,31,0.1,0,High
+2025-12-24,SAAS-3016,API Platform,Dedicated Compute,Private VPC Runner,Central,United States,Minnesota,Minneapolis,816,531.31,34,0.2,0,Medium
+2026-09-12,SAAS-3001,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,California,Los Angeles,513,362.96,19,0.1,0,High
+2025-10-13,SAAS-3001,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,Central,United States,Illinois,Chicago,907.2,659.62,24,0.1,0,Critical
+2026-01-03,SAAS-3002,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Minnesota,Minneapolis,780,588.72,26,0,0,Medium
+2025-07-05,SAAS-3004,Analytics Add-On,AI Copilot,Predictive Forecasting Module,Central,United States,Texas,Dallas,714,526.88,17,0,0,Critical
+2025-10-10,SAAS-3012,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,California,San Francisco,870,642.05,29,0,0,Critical
+2026-02-07,SAAS-3009,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,West,United States,Colorado,Denver,1236.9,863.19,31,0.05,0,Critical
+2026-05-14,SAAS-3005,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,East,United States,Massachusetts,Boston,806.4,529.69,24,0.2,0,High
+2026-04-22,SAAS-3007,API Platform,High-Throughput API,Streaming Ingestion Tier,South,United States,Georgia,Atlanta,594,415.81,22,0.1,0,Medium
+2026-04-05,SAAS-3002,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,Central,United States,Ohio,Columbus,4696.25,3260.21,85,0.15,0,Medium
+2026-10-27,SAAS-3021,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Texas,Houston,180,138.38,6,0,0,Critical
+2026-01-10,SAAS-3027,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,East,United States,New York,New York City,369.6,233.04,11,0.2,0,Medium
+2026-05-07,SAAS-3013,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,Washington,Seattle,4254.25,2951.2,77,0.15,0,Medium
+2025-10-26,SAAS-3021,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,California,San Francisco,135,94.38,5,0.1,0,Medium
+2026-06-22,SAAS-3002,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,East,United States,Massachusetts,Boston,3380,2526.29,52,0,0,Medium
+2026-07-06,SAAS-3004,API Platform,High-Throughput API,Streaming Ingestion Tier,Central,United States,Minnesota,Minneapolis,240,163.73,10,0.2,0,Medium
+2026-05-09,SAAS-3015,API Platform,Dedicated Compute,Private VPC Runner,West,United States,Colorado,Denver,768,494.84,32,0.2,0,Medium
+2026-10-30,SAAS-3001,API Platform,Dedicated Compute,Private VPC Runner,South,United States,North Carolina,Charlotte,918,662.42,34,0.1,0,High
+2026-04-23,SAAS-3007,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,East,United States,Massachusetts,Boston,529.2,355.94,14,0.1,0,High
+2025-12-01,SAAS-3006,API Platform,High-Throughput API,Streaming Ingestion Tier,South,United States,Georgia,Atlanta,570,396.14,20,0.05,0,Medium
+2026-02-23,SAAS-3005,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,West,United States,Arizona,Phoenix,4225,3069.56,65,0,0,Medium
+2025-10-14,SAAS-3008,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,Central,United States,Ohio,Columbus,3204.5,2183.17,58,0.15,0,High
+2026-11-05,SAAS-3024,Enterprise Suite,SSO & Governance,Zero-Trust Identity Pack,East,United States,Massachusetts,Boston,3217.5,2192.43,55,0.1,0,Medium
+2025-08-17,SAAS-3007,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,East,United States,Pennsylvania,Philadelphia,2486.25,1729.23,45,0.15,0,Medium
+2026-05-01,SAAS-3026,Analytics Add-On,AI Copilot,Predictive Forecasting Module,East,United States,New York,New York City,1302,974.2,31,0,0,High
+2026-11-13,SAAS-3002,Analytics Add-On,AI Copilot,Predictive Forecasting Module,West,United States,California,Los Angeles,535.5,368.18,15,0.15,0,High
+2025-08-08,SAAS-3028,Analytics Add-On,AI Copilot,Predictive Forecasting Module,South,United States,North Carolina,Charlotte,630,453.73,15,0,0,High
+2026-04-21,SAAS-3002,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,Central,United States,Minnesota,Minneapolis,793.8,535.45,21,0.1,0,Critical
+2025-07-14,SAAS-3003,Analytics Add-On,AI Copilot,Predictive Forecasting Module,East,United States,Pennsylvania,Philadelphia,604.8,386.16,18,0.2,0,Medium
+2026-08-19,SAAS-3028,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,South,United States,Georgia,Atlanta,470.4,306.58,14,0.2,0,Critical
+2025-09-10,SAAS-3026,Enterprise Suite,Annual Seat License,InsightIQ Enterprise Core,South,United States,Georgia,Atlanta,1491.75,1013.22,27,0.15,0,Critical
+2025-09-14,SAAS-3004,Analytics Add-On,BI Connector,Real-Time Warehouse Sync,West,United States,California,San Francisco,917.7,680.24,23,0.05,0,Critical
+2025-09-26,SAAS-3003,API Platform,High-Throughput API,Streaming Ingestion Tier,West,United States,Washington,Seattle,841.5,554.51,33,0.15,0,Medium

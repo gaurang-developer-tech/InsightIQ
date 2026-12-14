@@ -15,7 +15,10 @@ const prisma = require('../utils/prisma');
 // ─────────────────────────────────────────────────────────
 // Helper — parse and validate query filters
 // ─────────────────────────────────────────────────────────
-const parseFilters = (query) => validate(query, analyticsFilterSchema);
+const parseFilters = (req) => ({
+  ...validate(req.query, analyticsFilterSchema),
+  userId: req.userId,
+});
 
 // ─────────────────────────────────────────────────────────
 // KPI Metrics
@@ -28,7 +31,7 @@ const parseFilters = (query) => validate(query, analyticsFilterSchema);
  */
 const getKPIMetrics = async (req, res, next) => {
   try {
-    const filters = parseFilters(req.query);
+    const filters = parseFilters(req);
     const data = await analyticsService.getKPIMetrics(filters);
     res.json({ success: true, data });
   } catch (error) {
@@ -47,7 +50,7 @@ const getKPIMetrics = async (req, res, next) => {
  */
 const getRevenueByRegion = async (req, res, next) => {
   try {
-    const filters = parseFilters(req.query);
+    const filters = parseFilters(req);
     const data = await analyticsService.getRevenueByRegion(filters);
     res.json({ success: true, data });
   } catch (error) {
@@ -67,7 +70,7 @@ const getRevenueByRegion = async (req, res, next) => {
  */
 const getRevenueTrends = async (req, res, next) => {
   try {
-    const filters = parseFilters(req.query);
+    const filters = parseFilters(req);
     const data = await analyticsService.getRevenueTrends(filters);
     res.json({ success: true, data });
   } catch (error) {
@@ -86,7 +89,7 @@ const getRevenueTrends = async (req, res, next) => {
  */
 const getSalesByProduct = async (req, res, next) => {
   try {
-    const filters = parseFilters(req.query);
+    const filters = parseFilters(req);
     const data = await analyticsService.getSalesByCategory(filters);
     res.json({ success: true, data });
   } catch (error) {
@@ -106,7 +109,7 @@ const getSalesByProduct = async (req, res, next) => {
  */
 const getTopProducts = async (req, res, next) => {
   try {
-    const filters = parseFilters(req.query);
+    const filters = parseFilters(req);
     const data = await analyticsService.getTopProducts(filters, filters.limit || 10);
     res.json({ success: true, data });
   } catch (error) {
@@ -125,7 +128,7 @@ const getTopProducts = async (req, res, next) => {
  */
 const getSystemMetrics = async (req, res, next) => {
   try {
-    const data = await analyticsService.getSystemMetrics();
+    const data = await analyticsService.getSystemMetrics(req.userId);
     res.json({ success: true, data });
   } catch (error) {
     next(error);
@@ -146,7 +149,7 @@ const getSystemMetrics = async (req, res, next) => {
 const getForecast = async (req, res, next) => {
   try {
     const { datasetId, horizon } = validate(req.query, forecastQuerySchema);
-    const data = await analyticsService.getForecast(datasetId, horizon);
+    const data = await analyticsService.getForecast(datasetId, horizon, req.userId);
     res.json({ success: true, data });
   } catch (error) {
     next(error);
@@ -166,7 +169,7 @@ const getForecast = async (req, res, next) => {
 const getCorrelationMatrix = async (req, res, next) => {
   try {
     const { datasetId } = req.query;
-    const data = await analyticsService.getCorrelationMatrix(datasetId);
+    const data = await analyticsService.getCorrelationMatrix(datasetId, req.userId);
     res.json({ success: true, data });
   } catch (error) {
     next(error);
@@ -186,7 +189,7 @@ const getCorrelationMatrix = async (req, res, next) => {
 const getColumnStats = async (req, res, next) => {
   try {
     const { datasetId } = req.query;
-    const data = await analyticsService.getColumnStats(datasetId);
+    const data = await analyticsService.getColumnStats(datasetId, req.userId);
     res.json({ success: true, data });
   } catch (error) {
     next(error);
@@ -206,7 +209,7 @@ const getColumnStats = async (req, res, next) => {
 const getCustomerSegments = async (req, res, next) => {
   try {
     const { datasetId } = req.query;
-    const data = await analyticsService.getCustomerSegments(datasetId);
+    const data = await analyticsService.getCustomerSegments(datasetId, req.userId);
     res.json({ success: true, data });
   } catch (error) {
     next(error);
@@ -282,8 +285,8 @@ const getSystemAnalytics = async (req, res, next) => {
     
     // Run both queries concurrently
     const [columnStats, correlationMatrix] = await Promise.all([
-      analyticsService.getColumnStats(datasetId),
-      analyticsService.getCorrelationMatrix(datasetId)
+      analyticsService.getColumnStats(datasetId, req.userId),
+      analyticsService.getCorrelationMatrix(datasetId, req.userId)
     ]);
 
     res.json({ 

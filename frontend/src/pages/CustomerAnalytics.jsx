@@ -15,11 +15,15 @@ export default function CustomerAnalytics() {
 
   if (loading) return <Layout title="Customer Analytics"><PageSkeleton /></Layout>;
 
-  const segments = segmentsData?.segments || [];
+  const segments = segmentsData?.segments || segmentsData?.data?.segments || [];
 
   return (
     <Layout title="Customer Analytics" subtitle="Customer segmentation and lifetime value">
-      
+      {segments.length === 0 ? (
+        <div className="bg-slate-900 border border-slate-800 rounded-xl p-10 text-center text-slate-400">
+          Select a dataset in the top bar to view customer segmentation and LTV metrics.
+        </div>
+      ) : (
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-6">
         {/* Customer Segments (Donut) */}
         <ChartCard title="Customer Segmentation (by LTV)" insight={sInsight} index={0}>
@@ -78,8 +82,8 @@ export default function CustomerAnalytics() {
                         {s.segment}
                       </td>
                       <td className="px-4 py-3">{s.customer_count}</td>
-                      <td className="px-4 py-3">${(s.total_revenue / 1000).toFixed(1)}k</td>
-                      <td className="px-4 py-3">${s.avg_ltv.toFixed(0)}</td>
+                      <td className="px-4 py-3">${((s.total_revenue || 0) / 1000).toFixed(1)}k</td>
+                      <td className="px-4 py-3">${(s.avg_ltv ?? s.avg_spend ?? 0).toFixed(0)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -92,6 +96,7 @@ export default function CustomerAnalytics() {
           </div>
         </ChartCard>
       </div>
+      )}
 
     </Layout>
   );

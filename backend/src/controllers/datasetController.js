@@ -2,6 +2,7 @@ const datasetService = require('../services/datasetService');
 const uploadService = require('../services/uploadService');
 const analyticsService = require('../services/analyticsService');
 const { validate, datasetCreateSchema } = require('../utils/validators');
+const { getSampleDatasetsList, resolveSampleDatasetPath } = require('../utils/sampleDatasets');
 const logger = require('../config/logger');
 
 /**
@@ -182,6 +183,44 @@ const uploadFile = async (req, res, next) => {
   }
 };
 
+/**
+ * GET /api/v1/datasets/samples
+ * List downloadable sample CSV datasets
+ */
+const getSamples = async (req, res, next) => {
+  try {
+    const samples = getSampleDatasetsList();
+    res.json({
+      success: true,
+      data: { samples },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * GET /api/v1/datasets/samples/:filename
+ * Download a sample CSV dataset
+ */
+const downloadSample = async (req, res, next) => {
+  try {
+    const resolved = resolveSampleDatasetPath(req.params.filename);
+    if (!resolved) {
+      return res.status(404).json({
+        success: false,
+        message: 'Sample dataset not found',
+      });
+    }
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${resolved.filename}"`);
+    return res.sendFile(resolved.fullPath);
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   create,
   list,
@@ -192,4 +231,6 @@ module.exports = {
   reprocess,
   deleteDataset,
   uploadFile,
+  getSamples,
+  downloadSample,
 };

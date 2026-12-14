@@ -1,0 +1,126 @@
+Order Date,Customer ID,Category,Sub-Category,Product Name,Region,Country,State,City,Sales,Profit,Quantity,Discount,Shipping Cost,Order Priority
+2026-07-17,SUP-4050,Logistics Equipment,Scanners,RFID Portal Gate,Central,United States,Texas,Austin,5997.19,608.72,14,0.15,359.83,Critical
+2026-04-20,SUP-4051,Logistics Equipment,Forklifts,Electric Reach Truck,Europe,Germany,Bavaria,Munich,4695.18,699.58,10,0.05,516.47,High
+2026-07-13,SUP-4052,Smart Sensors,GPS,Fleet Asset Tracker Pro,West,United States,Washington,Seattle,722.63,120.32,5,0.05,43.36,Critical
+2026-03-26,SUP-4053,Smart Sensors,GPS,Fleet Asset Tracker Pro,South,United States,Florida,Tampa,2116.42,283.6,15,0.1,126.99,High
+2026-06-01,SUP-4054,Packaging,Protective,Biodegradable Air Cushion,South,United States,Georgia,Atlanta,247.56,33.17,5,0.1,14.85,Critical
+2025-11-25,SUP-4055,Industrial Hardware,Robotics,Pick-and-Place Arm V4,Europe,United Kingdom,England,London,8533.39,162.14,13,0.25,938.67,Critical
+2026-04-10,SUP-4056,Logistics Equipment,Scanners,RFID Portal Gate,East,United States,Virginia,Ashburn,4804.63,956.12,11,0,288.28,Low
+2026-01-06,SUP-4057,Industrial Hardware,Robotics,Pick-and-Place Arm V4,East,United States,Virginia,Ashburn,5834.38,592.19,10,0.15,350.06,Low
+2026-02-03,SUP-4058,Smart Sensors,GPS,Fleet Asset Tracker Pro,South,United States,Georgia,Atlanta,2602.86,264.19,20,0.15,156.17,Low
+2025-11-24,SUP-4059,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Central,United States,Illinois,Chicago,2564.88,343.69,19,0.1,153.89,Medium
+2025-09-25,SUP-4060,Packaging,Crates,Reusable Polymer Pallet,West,United States,Washington,Seattle,846.36,113.41,16,0.1,50.78,Low
+2026-01-17,SUP-4061,Smart Sensors,GPS,Fleet Asset Tracker Pro,South,United States,Florida,Tampa,1049.75,38.32,8,0.25,62.98,Low
+2025-09-18,SUP-4062,Industrial Hardware,Conveyors,Automated Pallet Roller,East,United States,Virginia,Ashburn,7532.21,1498.91,13,0,451.93,Medium
+2026-08-08,SUP-4063,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,East,United States,New York,New York City,1058.69,176.27,7,0.05,63.52,Medium
+2026-10-01,SUP-4064,Packaging,Crates,Reusable Polymer Pallet,Asia Pacific,Japan,Tokyo,Tokyo,288.14,5.47,6,0.25,31.7,Critical
+2025-12-12,SUP-4007,Packaging,Protective,Biodegradable Air Cushion,Central,United States,Texas,Austin,432.62,15.79,10,0.25,25.96,Medium
+2025-10-20,SUP-4003,Packaging,Crates,Reusable Polymer Pallet,South,United States,Florida,Tampa,457.49,46.44,10,0.15,27.45,High
+2025-07-24,SUP-4024,Logistics Equipment,Forklifts,Electric Reach Truck,West,United States,California,San Jose,7465.74,1485.68,16,0,447.94,Low
+2025-08-09,SUP-4004,Logistics Equipment,Forklifts,Electric Reach Truck,West,United States,Washington,Seattle,4982.19,991.46,12,0,298.93,Critical
+2026-04-10,SUP-4023,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,South,United States,Florida,Tampa,3339.16,121.88,20,0.25,200.35,Low
+2026-02-04,SUP-4016,Industrial Hardware,Robotics,Pick-and-Place Arm V4,West,United States,California,San Jose,2258.07,375.97,4,0.05,135.48,Medium
+2026-01-14,SUP-4020,Packaging,Protective,Biodegradable Air Cushion,Europe,Germany,Bavaria,Munich,546.94,10.39,11,0.25,60.16,Low
+2026-01-07,SUP-4020,Packaging,Crates,Reusable Polymer Pallet,Asia Pacific,Australia,NSW,Sydney,157.92,28.66,3,0,17.37,Low
+2026-06-29,SUP-4021,Packaging,Crates,Reusable Polymer Pallet,Europe,Germany,Bavaria,Munich,567.46,66.11,14,0.1,62.42,Critical
+2025-10-07,SUP-4010,Industrial Hardware,Robotics,Pick-and-Place Arm V4,South,United States,Florida,Tampa,7489.6,1490.43,12,0,449.38,High
+2026-01-20,SUP-4026,Packaging,Crates,Reusable Polymer Pallet,Central,United States,Texas,Austin,238.78,8.71,5,0.25,14.33,High
+2025-09-25,SUP-4026,Packaging,Crates,Reusable Polymer Pallet,South,United States,Florida,Tampa,947.21,96.14,21,0.15,56.83,High
+2026-09-24,SUP-4016,Logistics Equipment,Scanners,RFID Portal Gate,Central,United States,Illinois,Chicago,2501.09,253.86,6,0.15,150.07,Low
+2026-10-02,SUP-4002,Packaging,Protective,Biodegradable Air Cushion,East,United States,Virginia,Ashburn,749.91,124.86,14,0.05,44.99,Medium
+2025-11-29,SUP-4012,Logistics Equipment,Forklifts,Electric Reach Truck,Central,United States,Illinois,Chicago,8054.37,817.52,19,0.15,483.26,Medium
+2026-06-07,SUP-4015,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Central,United States,Illinois,Chicago,2574.7,428.69,18,0.05,154.48,High
+2026-07-08,SUP-4011,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Asia Pacific,Japan,Tokyo,Tokyo,1988.32,360.88,12,0,218.72,High
+2026-06-29,SUP-4011,Logistics Equipment,Scanners,RFID Portal Gate,East,United States,Virginia,Ashburn,7535.1,1254.59,17,0.05,452.11,Medium
+2025-08-08,SUP-4026,Packaging,Crates,Reusable Polymer Pallet,West,United States,California,San Jose,424.51,56.88,9,0.1,25.47,Low
+2025-11-03,SUP-4003,Packaging,Crates,Reusable Polymer Pallet,Asia Pacific,Australia,NSW,Sydney,148.82,2.83,3,0.25,16.37,Critical
+2025-12-14,SUP-4003,Industrial Hardware,Robotics,Pick-and-Place Arm V4,South,United States,Georgia,Atlanta,5629.03,205.46,10,0.25,337.74,Critical
+2025-09-10,SUP-4001,Industrial Hardware,Conveyors,Automated Pallet Roller,Asia Pacific,Australia,NSW,Sydney,4501.28,85.52,8,0.25,495.14,High
+2026-03-08,SUP-4013,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Central,United States,Texas,Austin,1559.89,158.33,11,0.15,93.59,Low
+2026-01-14,SUP-4012,Industrial Hardware,Robotics,Pick-and-Place Arm V4,Central,United States,Texas,Austin,3966.27,660.38,6,0.05,237.98,Medium
+2026-08-21,SUP-4012,Packaging,Protective,Biodegradable Air Cushion,West,United States,Washington,Seattle,880.92,175.3,19,0,52.86,Medium
+2025-12-30,SUP-4024,Industrial Hardware,Conveyors,Automated Pallet Roller,East,United States,New York,New York City,6515.94,1296.67,10,0,390.96,Low
+2025-08-27,SUP-4022,Industrial Hardware,Robotics,Pick-and-Place Arm V4,Central,United States,Illinois,Chicago,8032.97,1598.56,14,0,481.98,Low
+2026-05-23,SUP-4011,Packaging,Crates,Reusable Polymer Pallet,South,United States,Georgia,Atlanta,817.29,162.64,16,0,49.04,Low
+2025-10-10,SUP-4012,Logistics Equipment,Scanners,RFID Portal Gate,South,United States,Florida,Tampa,8729.28,1737.13,21,0,523.76,Low
+2026-09-25,SUP-4005,Smart Sensors,GPS,Fleet Asset Tracker Pro,South,United States,Georgia,Atlanta,2106.94,419.28,13,0,126.42,Medium
+2026-05-28,SUP-4010,Industrial Hardware,Conveyors,Automated Pallet Roller,West,United States,Washington,Seattle,10180.74,1033.35,15,0.15,610.84,Medium
+2026-02-07,SUP-4011,Packaging,Crates,Reusable Polymer Pallet,Asia Pacific,Japan,Tokyo,Tokyo,142.16,2.7,3,0.25,15.64,Medium
+2025-10-23,SUP-4021,Smart Sensors,GPS,Fleet Asset Tracker Pro,West,United States,Washington,Seattle,736.29,26.87,5,0.25,44.18,High
+2026-01-13,SUP-4018,Industrial Hardware,Conveyors,Automated Pallet Roller,East,United States,Virginia,Ashburn,9125.26,1815.93,16,0,547.52,High
+2026-09-03,SUP-4011,Logistics Equipment,Scanners,RFID Portal Gate,South,United States,Florida,Tampa,3395.61,123.94,7,0.25,203.74,Low
+2025-11-09,SUP-4008,Packaging,Crates,Reusable Polymer Pallet,Europe,United Kingdom,England,London,1005.68,19.11,19,0.25,110.62,High
+2026-09-25,SUP-4013,Smart Sensors,GPS,Fleet Asset Tracker Pro,West,United States,California,San Jose,1003.15,199.63,6,0,60.19,Medium
+2026-04-19,SUP-4002,Industrial Hardware,Robotics,Pick-and-Place Arm V4,West,United States,California,San Jose,12719.09,2117.73,20,0.05,763.15,Low
+2026-03-04,SUP-4024,Logistics Equipment,Forklifts,Electric Reach Truck,Europe,Netherlands,North Holland,Amsterdam,7878.68,661.81,18,0.15,866.65,High
+2025-12-07,SUP-4020,Industrial Hardware,Robotics,Pick-and-Place Arm V4,West,United States,California,San Jose,1920.21,194.9,3,0.15,115.21,Critical
+2026-01-06,SUP-4018,Logistics Equipment,Scanners,RFID Portal Gate,East,United States,New York,New York City,8512.07,1140.62,19,0.1,510.72,High
+2025-08-09,SUP-4002,Packaging,Crates,Reusable Polymer Pallet,Central,United States,Illinois,Chicago,527.94,87.9,12,0.05,31.68,Medium
+2026-04-04,SUP-4010,Logistics Equipment,Forklifts,Electric Reach Truck,South,United States,Georgia,Atlanta,2751.84,368.75,6,0.1,165.11,Low
+2026-01-17,SUP-4022,Logistics Equipment,Scanners,RFID Portal Gate,Central,United States,Texas,Austin,2149.67,427.78,5,0,128.98,Critical
+2026-03-13,SUP-4005,Packaging,Crates,Reusable Polymer Pallet,South,United States,Georgia,Atlanta,651.03,129.56,15,0,39.06,Medium
+2026-08-21,SUP-4003,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Central,United States,Illinois,Chicago,274.35,27.85,2,0.15,16.46,Critical
+2025-11-13,SUP-4017,Logistics Equipment,Forklifts,Electric Reach Truck,West,United States,Washington,Seattle,4915.1,658.62,12,0.1,294.91,High
+2025-08-06,SUP-4024,Logistics Equipment,Scanners,RFID Portal Gate,East,United States,New York,New York City,7061.74,716.77,15,0.15,423.7,High
+2026-06-07,SUP-4008,Logistics Equipment,Scanners,RFID Portal Gate,Asia Pacific,Singapore,Central,Singapore,8375.1,1520.08,19,0,921.26,Low
+2026-04-15,SUP-4020,Industrial Hardware,Robotics,Pick-and-Place Arm V4,West,United States,California,San Jose,4314.32,437.9,7,0.15,258.86,Low
+2026-06-12,SUP-4012,Packaging,Protective,Biodegradable Air Cushion,Europe,Germany,Bavaria,Munich,212.48,4.04,4,0.25,23.37,Critical
+2025-08-19,SUP-4023,Logistics Equipment,Scanners,RFID Portal Gate,West,United States,California,San Jose,1249.77,126.85,3,0.15,74.99,Medium
+2025-08-29,SUP-4003,Packaging,Protective,Biodegradable Air Cushion,South,United States,Florida,Tampa,380.54,13.89,9,0.25,22.83,Medium
+2026-09-18,SUP-4008,Industrial Hardware,Conveyors,Automated Pallet Roller,East,United States,Virginia,Ashburn,9388.76,952.96,13,0.15,563.33,Critical
+2026-01-31,SUP-4025,Smart Sensors,GPS,Fleet Asset Tracker Pro,West,United States,California,San Jose,2311.68,84.38,14,0.25,138.7,Critical
+2025-12-30,SUP-4017,Logistics Equipment,Scanners,RFID Portal Gate,Europe,Germany,Bavaria,Munich,8358.78,973.8,18,0.1,919.47,High
+2026-10-18,SUP-4011,Logistics Equipment,Scanners,RFID Portal Gate,Central,United States,Texas,Austin,5797.73,588.47,15,0.15,347.86,High
+2025-10-06,SUP-4022,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,South,United States,Florida,Tampa,2299.89,83.95,18,0.25,137.99,Medium
+2026-07-28,SUP-4003,Packaging,Crates,Reusable Polymer Pallet,Europe,United Kingdom,England,London,850.55,99.09,17,0.1,93.56,Critical
+2026-10-15,SUP-4003,Logistics Equipment,Scanners,RFID Portal Gate,Asia Pacific,Australia,NSW,Sydney,2403.63,358.14,6,0.05,264.4,Low
+2026-03-31,SUP-4004,Smart Sensors,GPS,Fleet Asset Tracker Pro,Asia Pacific,Japan,Tokyo,Tokyo,547.56,81.59,4,0.05,60.23,Low
+2026-03-23,SUP-4004,Industrial Hardware,Robotics,Pick-and-Place Arm V4,South,United States,Florida,Tampa,14835.09,2470.04,20,0.05,890.11,High
+2025-09-27,SUP-4021,Industrial Hardware,Conveyors,Automated Pallet Roller,South,United States,Georgia,Atlanta,13012.25,2589.44,18,0,780.74,Medium
+2026-04-30,SUP-4004,Industrial Hardware,Robotics,Pick-and-Place Arm V4,Europe,United Kingdom,England,London,9909.68,1476.54,16,0.05,1090.06,Low
+2026-10-29,SUP-4018,Logistics Equipment,Scanners,RFID Portal Gate,West,United States,California,San Jose,6302.9,1254.28,17,0,378.17,Critical
+2025-10-07,SUP-4023,Industrial Hardware,Robotics,Pick-and-Place Arm V4,Asia Pacific,Singapore,Central,Singapore,1756.55,147.55,3,0.15,193.22,Critical
+2026-08-21,SUP-4001,Industrial Hardware,Conveyors,Automated Pallet Roller,West,United States,California,San Jose,6787.28,1130.08,10,0.05,407.24,Medium
+2026-01-29,SUP-4006,Industrial Hardware,Robotics,Pick-and-Place Arm V4,Central,United States,Texas,Austin,11492.61,1913.52,16,0.05,689.56,Critical
+2026-10-15,SUP-4001,Industrial Hardware,Conveyors,Automated Pallet Roller,Europe,Germany,Bavaria,Munich,12066.02,1405.69,19,0.1,1327.26,Critical
+2025-09-07,SUP-4018,Packaging,Protective,Biodegradable Air Cushion,Europe,Netherlands,North Holland,Amsterdam,155.83,18.15,3,0.1,17.14,High
+2026-10-04,SUP-4002,Logistics Equipment,Forklifts,Electric Reach Truck,Central,United States,Texas,Austin,7974.67,1068.61,21,0.1,478.48,Critical
+2026-10-16,SUP-4003,Packaging,Crates,Reusable Polymer Pallet,Central,United States,Illinois,Chicago,1022.41,37.32,20,0.25,61.34,Critical
+2025-08-29,SUP-4010,Logistics Equipment,Scanners,RFID Portal Gate,South,United States,Georgia,Atlanta,8393.45,1397.51,19,0.05,503.61,Medium
+2025-08-11,SUP-4002,Smart Sensors,GPS,Fleet Asset Tracker Pro,Central,United States,Illinois,Chicago,3120.77,316.76,21,0.15,187.25,Medium
+2026-09-23,SUP-4025,Smart Sensors,GPS,Fleet Asset Tracker Pro,Asia Pacific,Japan,Tokyo,Tokyo,3061.29,257.15,20,0.15,336.74,Critical
+2026-05-15,SUP-4024,Packaging,Protective,Biodegradable Air Cushion,East,United States,New York,New York City,590.54,79.13,13,0.1,35.43,High
+2025-12-01,SUP-4016,Packaging,Crates,Reusable Polymer Pallet,Europe,Germany,Bavaria,Munich,94.96,17.23,2,0,10.45,Low
+2026-07-05,SUP-4012,Packaging,Crates,Reusable Polymer Pallet,East,United States,New York,New York City,484.45,49.17,10,0.15,29.07,High
+2025-08-08,SUP-4018,Logistics Equipment,Forklifts,Electric Reach Truck,South,United States,Georgia,Atlanta,2217.94,441.37,5,0,133.08,High
+2026-01-14,SUP-4013,Logistics Equipment,Scanners,RFID Portal Gate,East,United States,Virginia,Ashburn,5914.26,600.3,16,0.15,354.86,Low
+2026-07-09,SUP-4002,Packaging,Crates,Reusable Polymer Pallet,Asia Pacific,Japan,Tokyo,Tokyo,509.64,59.37,10,0.1,56.06,Critical
+2026-03-16,SUP-4007,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Europe,United Kingdom,England,London,1222.12,142.38,8,0.1,134.43,Critical
+2026-06-10,SUP-4022,Packaging,Protective,Biodegradable Air Cushion,Asia Pacific,Australia,NSW,Sydney,444.65,51.8,9,0.1,48.91,Medium
+2026-05-25,SUP-4015,Industrial Hardware,Conveyors,Automated Pallet Roller,Asia Pacific,Singapore,Central,Singapore,10861.32,1265.34,16,0.1,1194.75,High
+2026-09-18,SUP-4004,Logistics Equipment,Forklifts,Electric Reach Truck,Asia Pacific,Japan,Tokyo,Tokyo,6695.9,562.46,16,0.15,736.55,Low
+2025-11-02,SUP-4023,Industrial Hardware,Robotics,Pick-and-Place Arm V4,West,United States,Washington,Seattle,7181.82,962.36,11,0.1,430.91,Critical
+2025-11-06,SUP-4005,Smart Sensors,GPS,Fleet Asset Tracker Pro,Central,United States,Illinois,Chicago,1326.56,177.76,9,0.1,79.59,Critical
+2026-07-09,SUP-4003,Packaging,Protective,Biodegradable Air Cushion,South,United States,Florida,Tampa,452.07,45.89,9,0.15,27.12,Critical
+2025-08-21,SUP-4022,Packaging,Protective,Biodegradable Air Cushion,Asia Pacific,Australia,NSW,Sydney,715.79,13.6,14,0.25,78.74,Medium
+2026-03-13,SUP-4002,Logistics Equipment,Scanners,RFID Portal Gate,East,United States,New York,New York City,4093.66,415.51,9,0.15,245.62,Critical
+2025-08-19,SUP-4022,Industrial Hardware,Conveyors,Automated Pallet Roller,Asia Pacific,Singapore,Central,Singapore,1987.5,360.73,3,0,218.63,High
+2026-02-06,SUP-4003,Logistics Equipment,Forklifts,Electric Reach Truck,Asia Pacific,Australia,NSW,Sydney,7593.31,144.27,17,0.25,835.26,Critical
+2025-08-21,SUP-4002,Industrial Hardware,Conveyors,Automated Pallet Roller,West,United States,Washington,Seattle,4054.58,675.09,6,0.05,243.27,Low
+2025-10-24,SUP-4023,Industrial Hardware,Robotics,Pick-and-Place Arm V4,East,United States,New York,New York City,11374.8,1154.54,18,0.15,682.49,Low
+2025-10-15,SUP-4013,Packaging,Protective,Biodegradable Air Cushion,East,United States,Virginia,Ashburn,544.67,90.69,11,0.05,32.68,Low
+2026-09-05,SUP-4003,Packaging,Protective,Biodegradable Air Cushion,Europe,Germany,Bavaria,Munich,676.92,12.86,13,0.25,74.46,Low
+2026-02-16,SUP-4004,Industrial Hardware,Robotics,Pick-and-Place Arm V4,West,United States,California,San Jose,14820.28,1504.26,20,0.15,889.22,Low
+2025-12-29,SUP-4016,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Asia Pacific,Australia,NSW,Sydney,2616.75,304.85,20,0.1,287.84,Critical
+2026-06-18,SUP-4012,Logistics Equipment,Forklifts,Electric Reach Truck,West,United States,Washington,Seattle,966.76,160.96,2,0.05,58.01,Critical
+2026-09-18,SUP-4007,Industrial Hardware,Conveyors,Automated Pallet Roller,South,United States,Georgia,Atlanta,11953.97,1601.83,18,0.1,717.24,High
+2026-05-27,SUP-4001,Packaging,Crates,Reusable Polymer Pallet,Central,United States,Texas,Austin,134.13,13.61,3,0.15,8.05,High
+2025-10-15,SUP-4007,Industrial Hardware,Robotics,Pick-and-Place Arm V4,Europe,Germany,Bavaria,Munich,12833.42,1078.01,18,0.15,1411.68,Low
+2025-09-20,SUP-4010,Smart Sensors,Telemetry,Cold-Chain IoT Beacon,Central,United States,Illinois,Chicago,2249.88,374.61,15,0.05,134.99,High
+2026-04-13,SUP-4013,Smart Sensors,GPS,Fleet Asset Tracker Pro,East,United States,Virginia,Ashburn,1934.84,259.27,12,0.1,116.09,Low
+2025-08-03,SUP-4011,Industrial Hardware,Conveyors,Automated Pallet Roller,West,United States,California,San Jose,7503.85,1493.27,11,0,450.23,Low
+2026-07-16,SUP-4004,Industrial Hardware,Conveyors,Automated Pallet Roller,East,United States,New York,New York City,13209.03,1770.01,19,0.1,792.54,High
+2026-04-02,SUP-4015,Packaging,Crates,Reusable Polymer Pallet,Asia Pacific,Singapore,Central,Singapore,365.46,66.33,7,0,40.2,Low
+2025-08-01,SUP-4005,Logistics Equipment,Forklifts,Electric Reach Truck,Asia Pacific,Singapore,Central,Singapore,3330.09,387.96,8,0.1,366.31,Critical
+2026-04-07,SUP-4001,Industrial Hardware,Conveyors,Automated Pallet Roller,Asia Pacific,Singapore,Central,Singapore,8690.49,1294.88,12,0.05,955.95,Low
+2026-05-05,SUP-4023,Logistics Equipment,Forklifts,Electric Reach Truck,Europe,United Kingdom,England,London,5181.13,435.22,12,0.15,569.92,High

@@ -60,13 +60,17 @@ function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <Toaster position="top-right" toastOptions={{
-          style: {
-            background: '#1e293b',
-            color: '#fff',
-            border: '1px solid #334155'
-          }
-        }}/>
+        <Toaster
+          position="bottom-right"
+          containerStyle={{ bottom: 20, right: 20 }}
+          toastOptions={{
+            style: {
+              background: '#1e293b',
+              color: '#fff',
+              border: '1px solid #334155',
+            },
+          }}
+        />
         <BrowserRouter>
           <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center p-6"><PageSkeleton /></div>}>
             <Routes>

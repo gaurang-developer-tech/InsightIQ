@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { HelpCircle, TrendingDown, PackageMinus, Map, BadgeDollarSign, ShieldAlert, Users, PackageOpen, Globe, TrendingUp, Search, ArrowRight } from 'lucide-react';
 import Layout from '../components/layout/Layout';
 import { useFilters } from '../contexts/FilterContext';
+import toast from 'react-hot-toast';
 
 const QUESTIONS = [
   {
@@ -64,7 +65,7 @@ export default function QuestionsHub() {
 
   const handleQuestionClick = (text) => {
     if (!datasetId) {
-      alert("Please select a dataset first to answer this question.");
+      toast.error('Please select a dataset first to answer this question.');
       return;
     }
     navigate('/ask', { state: { initialQuery: text } });
@@ -74,7 +75,7 @@ export default function QuestionsHub() {
     e.preventDefault();
     if (!searchQuery.trim()) return;
     if (!datasetId) {
-      alert("Please select a dataset first to ask AI.");
+      toast.error('Please select a dataset first to ask AI.');
       return;
     }
     navigate('/ask', { state: { initialQuery: searchQuery } });

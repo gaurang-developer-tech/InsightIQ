@@ -10,6 +10,8 @@ const logger = require('./config/logger');
 const errorHandler = require('./middleware/errorHandler');
 const requestLogger = require('./middleware/logging');
 const routes = require('./routes');
+const datasetController = require('./controllers/datasetController');
+const { authenticate } = require('./middleware/auth');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -28,9 +30,15 @@ const configuredOrigins = (process.env.ALLOWED_ORIGINS || '')
   .map((o) => o.trim())
   .filter(Boolean);
 
+const EXPLICIT_ALLOWED_ORIGINS = new Set([
+  'https://insight-iq-lac.vercel.app',
+  'https://insightiq-frontend.vercel.app',
+  ...configuredOrigins,
+]);
+
 const isAllowedOrigin = (origin) => {
   if (!origin) return true;
-  if (configuredOrigins.includes(origin)) return true;
+  if (EXPLICIT_ALLOWED_ORIGINS.has(origin)) return true;
 
   try {
     const parsed = new URL(origin);
@@ -56,6 +64,7 @@ const corsOptions = {
     return callback(err);
   },
   credentials: true,
+  optionsSuccessStatus: 204,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept', 'Origin'],
 };
@@ -77,7 +86,8 @@ app.use(helmet());
 // Rate Limiting
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 200, // Limit each IP to 200 requests per windowMs
+  max: 500, // Allow parallel dashboard page requests without false positives
+  skip: (req) => req.path === '/v1/health',
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -104,6 +114,10 @@ app.use(requestLogger);
 
 // API v1 routes
 app.use('/api/v1', routes);
+
+// Compatibility aliases for sample dataset downloads
+app.get('/api/datasets/samples', authenticate, datasetController.getSamples);
+app.get('/api/datasets/samples/:filename', authenticate, datasetController.downloadSample);
 
 // 404 handler
 app.use((req, res) => {
