@@ -2,7 +2,20 @@ node_modules/
 .env
 .env.*
 !.env.example
+.venv/
 venv/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Build outputs
+dist/
+frontend/dist/
+
+# Logs
+*.log
+backend/logs/*.log
+
+# Uploaded user datasets
+backend/uploads/*
+!backend/uploads/.gitkeep

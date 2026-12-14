@@ -5,7 +5,7 @@ import api from '../lib/api';
 import { useAuth } from '../contexts/AuthContext';
 
 export default function ProfileSettingsModal({ isOpen, onClose }) {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [activeTab, setActiveTab] = useState('profile'); // profile, security
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -42,10 +42,9 @@ export default function ProfileSettingsModal({ isOpen, onClose }) {
     try {
       // Pass the user ID if the backend requires it, or just hit the profile endpoint
       await api.put('/api/v1/auth/profile', formData);
+      api.clearCache('/api/v1/auth/me');
+      await refreshUser();
       setSuccess('Profile updated successfully!');
-      setTimeout(() => {
-        window.location.reload();
-      }, 1000);
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to update profile');
     } finally {

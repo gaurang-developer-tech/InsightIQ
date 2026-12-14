@@ -2,7 +2,13 @@ const express = require('express');
 const authController = require('../controllers/authController');
 const { authenticate } = require('../middleware/auth');
 const { validateBody } = require('../middleware/validation');
-const { userCreateSchema, loginSchema } = require('../utils/validators');
+const {
+  userCreateSchema,
+  loginSchema,
+  updateProfileSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
+} = require('../utils/validators');
 
 const router = express.Router();
 
@@ -66,6 +72,18 @@ router.post('/verify-password', authenticate, authController.verifyPassword);
  * @description Update user profile (username, email, password, age, company)
  * @auth Required
  */
-router.put('/profile', authenticate, authController.updateProfile);
+router.put('/profile', authenticate, validateBody(updateProfileSchema), authController.updateProfile);
+
+/**
+ * POST /api/v1/auth/forgot-password
+ * @description Request a password reset token
+ */
+router.post('/forgot-password', validateBody(forgotPasswordSchema), authController.forgotPassword);
+
+/**
+ * POST /api/v1/auth/reset-password
+ * @description Reset password with valid reset token
+ */
+router.post('/reset-password', validateBody(resetPasswordSchema), authController.resetPassword);
 
 module.exports = router;

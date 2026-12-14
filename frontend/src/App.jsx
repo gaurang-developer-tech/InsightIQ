@@ -42,6 +42,20 @@ const ProtectedRoute = ({ children }) => {
   return <FilterProvider>{children}</FilterProvider>;
 };
 
+// Public-only Route Wrapper (redirects authenticated users away from /login)
+const PublicOnlyRoute = ({ children }) => {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-blue-500/20 border-t-blue-500 rounded-full animate-spin" />
+      </div>
+    );
+  }
+  if (isAuthenticated) return <Navigate to="/" replace />;
+  return children;
+};
+
 function App() {
   return (
     <ErrorBoundary>
@@ -56,7 +70,7 @@ function App() {
         <BrowserRouter>
           <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center p-6"><PageSkeleton /></div>}>
             <Routes>
-              <Route path="/login" element={<Login />} />
+              <Route path="/login" element={<PublicOnlyRoute><Login /></PublicOnlyRoute>} />
               <Route path="/architecture" element={<PortfolioMode />} />
               
               {/* New Enterprise Landing */}

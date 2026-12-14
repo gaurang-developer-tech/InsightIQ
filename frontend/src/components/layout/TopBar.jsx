@@ -65,25 +65,27 @@ export default function TopBar({ title, subtitle }) {
   };
 
   return (
-    <header className="shrink-0 min-h-[4rem] py-3 border-b border-slate-800 flex flex-col md:flex-row items-start md:items-center justify-between px-6 gap-4 w-full"
+    <header className="shrink-0 min-h-[4rem] py-3 border-b border-slate-800 flex flex-col lg:flex-row items-start lg:items-center justify-between px-4 md:px-6 gap-3 w-full"
       style={{ background: 'var(--bg-card)' }}>
       
       {/* Page title & Mobile Toggle */}
-      <div className="flex items-center justify-between w-full md:w-auto min-w-0">
+      <div className="flex items-center justify-between w-full lg:w-auto min-w-0">
         <div className="min-w-0">
           <h1 className="text-sm font-semibold text-white truncate">{title}</h1>
           {subtitle && <p className="text-xs text-slate-500 truncate">{subtitle}</p>}
         </div>
         <button 
+          type="button"
           onClick={() => setIsMobileFiltersOpen(!isMobileFiltersOpen)}
-          className="md:hidden p-2 text-slate-400 hover:text-white bg-slate-800 rounded-lg border border-slate-700"
+          className="lg:hidden p-2 text-slate-400 hover:text-white bg-slate-800 rounded-lg border border-slate-700"
+          aria-label="Toggle filters"
         >
           <Filter size={16} />
         </button>
       </div>
 
       {/* Filters */}
-      <div className={`${isMobileFiltersOpen ? 'flex' : 'hidden'} md:flex flex-col md:flex-row items-stretch md:items-center gap-3 w-full md:w-auto md:justify-end`}>
+      <div className={`${isMobileFiltersOpen ? 'flex' : 'hidden'} lg:flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 w-full lg:w-auto lg:justify-end`}>
 
         {/* Dataset */}
         {datasets.length > 0 && (

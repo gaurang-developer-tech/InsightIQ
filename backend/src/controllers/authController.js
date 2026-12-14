@@ -1,7 +1,6 @@
 const authService = require('../services/authService');
 const prisma = require('../utils/prisma');
-const { validate, userCreateSchema, loginSchema } = require('../utils/validators');
-const logger = require('../config/logger');
+const { ValidationError } = require('../utils/errors');
 
 /**
  * AUTH CONTROLLER
@@ -14,14 +13,8 @@ const logger = require('../config/logger');
  */
 const register = async (req, res, next) => {
   try {
-    const validatedData = validate(req.body, userCreateSchema);
-    const result = await authService.register(
-      validatedData.email,
-      validatedData.password,
-      validatedData.fullName,
-      validatedData.company,
-      validatedData.jobRole,
-    );
+    const { email, password, fullName, company, jobRole } = req.body;
+    const result = await authService.register(email, password, fullName, company, jobRole);
 
     res.status(201).json({
       success: true,
@@ -45,8 +38,8 @@ const register = async (req, res, next) => {
  */
 const login = async (req, res, next) => {
   try {
-    const validatedData = validate(req.body, loginSchema);
-    const result = await authService.login(validatedData.email, validatedData.password);
+    const { email, password } = req.body;
+    const result = await authService.login(email, password);
 
     res.json({
       success: true,
@@ -72,7 +65,7 @@ const refresh = async (req, res, next) => {
   try {
     const { refreshToken } = req.body;
     if (!refreshToken) {
-      throw new Error('Refresh token is required');
+      throw new ValidationError('Refresh token is required');
     }
 
     const result = await authService.refreshAccessToken(refreshToken);
@@ -122,6 +115,8 @@ const getCurrentUser = async (req, res, next) => {
         email: true,
         fullName: true,
         role: true,
+        company: true,
+        age: true,
         isActive: true,
         createdAt: true,
       },
@@ -140,9 +135,10 @@ const verifyPassword = async (req, res, next) => {
   try {
     const { password } = req.body;
     if (!password) {
-      return res.status(400).json({ success: false, message: 'Password is required' });
+      throw new ValidationError('Password is required');
     }
-    const isValid = await authService.verifyPassword(req.user.id, password);
+    const userId = req.userId || (req.user && req.user.id);
+    const isValid = await authService.verifyPassword(userId, password);
     res.json({ success: true, data: { isValid } });
   } catch (error) {
     next(error);
@@ -160,6 +156,43 @@ const updateProfile = async (req, res, next) => {
   }
 };
 
+/**
+ * POST /api/v1/auth/forgot-password
+ * Generate password reset token
+ */
+const forgotPassword = async (req, res, next) => {
+  try {
+    const { email } = req.body;
+    const result = await authService.requestPasswordReset(email);
+    res.json({
+      success: true,
+      message: result.message,
+      data: result.resetToken
+        ? { resetToken: result.resetToken, expiresInMinutes: result.expiresInMinutes }
+        : {},
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * POST /api/v1/auth/reset-password
+ * Reset password with token
+ */
+const resetPassword = async (req, res, next) => {
+  try {
+    const { token, newPassword } = req.body;
+    await authService.resetPassword(token, newPassword);
+    res.json({
+      success: true,
+      message: 'Password updated successfully. You can now sign in with your new password.',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   register,
   login,
@@ -168,4 +201,6 @@ module.exports = {
   getCurrentUser,
   verifyPassword,
   updateProfile,
+  forgotPassword,
+  resetPassword,
 };

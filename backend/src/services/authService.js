@@ -1,12 +1,26 @@
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 const prisma = require('../utils/prisma');
 const { generateAccessToken, generateRefreshToken } = require('../utils/jwt');
-const { AuthenticationError, ConflictError } = require('../utils/errors');
+const {
+  AuthenticationError,
+  ConflictError,
+  NotFoundError,
+  ValidationError,
+} = require('../utils/errors');
 const logger = require('../config/logger');
+
+const DEMO_EMAIL = 'demo@insightiq.ai';
+const RESET_SECRET_BASE = process.env.JWT_SECRET || 'dev_secret_key';
+
+const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
+
+const getResetSigningKey = (passwordHash) =>
+  `${RESET_SECRET_BASE}:reset:${String(passwordHash || '').slice(-12)}`;
 
 /**
  * AUTHENTICATION SERVICE
- * Handles user registration, login, and token management
+ * Handles user registration, login, password reset, and token management
  */
 
 /**
@@ -17,9 +31,11 @@ const logger = require('../config/logger');
  * @returns {object} User object and tokens
  */
 const register = async (email, password, fullName, company, jobRole) => {
+  const cleanEmail = normalizeEmail(email);
+
   // Check if user already exists
   const existingUser = await prisma.user.findUnique({
-    where: { email },
+    where: { email: cleanEmail },
   });
 
   if (existingUser) {
@@ -32,16 +48,18 @@ const register = async (email, password, fullName, company, jobRole) => {
   // Create user
   const user = await prisma.user.create({
     data: {
-      email,
+      email: cleanEmail,
       password: hashedPassword,
-      fullName,
-      company: company || null,
+      fullName: fullName.trim(),
+      company: company ? company.trim() : null,
     },
     select: {
       id: true,
       email: true,
       fullName: true,
       role: true,
+      company: true,
+      age: true,
       createdAt: true,
     },
   });
@@ -59,7 +77,7 @@ const register = async (email, password, fullName, company, jobRole) => {
     },
   });
 
-  logger.info(`User registered: ${email}`);
+  logger.info(`User registered: ${cleanEmail}`);
 
   return {
     user,
@@ -75,9 +93,11 @@ const register = async (email, password, fullName, company, jobRole) => {
  * @returns {object} User object and tokens
  */
 const login = async (email, password) => {
+  const cleanEmail = normalizeEmail(email);
+
   // Find user
   const user = await prisma.user.findUnique({
-    where: { email },
+    where: { email: cleanEmail },
   });
 
   if (!user || !user.isActive) {
@@ -110,7 +130,7 @@ const login = async (email, password) => {
     data: { updatedAt: new Date() },
   });
 
-  logger.info(`User logged in: ${email}`);
+  logger.info(`User logged in: ${cleanEmail}`);
 
   return {
     user: {
@@ -118,6 +138,8 @@ const login = async (email, password) => {
       email: user.email,
       fullName: user.fullName,
       role: user.role,
+      company: user.company,
+      age: user.age,
     },
     accessToken,
     refreshToken,
@@ -160,7 +182,7 @@ const logout = async (refreshToken) => {
 const verifyPassword = async (userId, password) => {
   const user = await prisma.user.findUnique({ where: { id: userId } });
   if (!user) throw new NotFoundError('User not found');
-  const isValid = await bcrypt.compare(password, user.passwordHash);
+  const isValid = await bcrypt.compare(password, user.password);
   return isValid;
 };
 
@@ -169,13 +191,15 @@ const updateProfile = async (userId, data) => {
   if (!user) throw new NotFoundError('User not found');
 
   const updateData = {};
-  if (data.fullName) updateData.fullName = data.fullName;
-  if (data.email) updateData.email = data.email;
-  if (data.age !== undefined) updateData.age = parseInt(data.age, 10);
+  if (data.fullName) updateData.fullName = data.fullName.trim();
+  if (data.email) updateData.email = normalizeEmail(data.email);
+  if (data.age !== undefined) {
+    updateData.age = data.age === '' || data.age === null ? null : parseInt(data.age, 10);
+  }
   if (data.company !== undefined) updateData.company = data.company;
 
   if (data.password) {
-    updateData.passwordHash = await bcrypt.hash(data.password, 10);
+    updateData.password = await bcrypt.hash(data.password, 10);
   }
 
   const updatedUser = await prisma.user.update({
@@ -188,10 +212,105 @@ const updateProfile = async (userId, data) => {
       role: true,
       age: true,
       company: true,
-    }
+    },
   });
 
   return updatedUser;
+};
+
+/**
+ * Request a token-based password reset.
+ * Blocks resets for the shared demo account and returns the token in non-production
+ * environments because SMTP is not configured.
+ */
+const requestPasswordReset = async (email) => {
+  const cleanEmail = normalizeEmail(email);
+
+  if (cleanEmail === DEMO_EMAIL) {
+    throw new ValidationError(
+      'Password resets are disabled for the shared demo account. Use demo@insightiq.ai / Demo@1234 to sign in.'
+    );
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: cleanEmail },
+  });
+
+  if (!user || !user.isActive) {
+    return {
+      sent: true,
+      message: 'If an active account matches that email, a password reset token has been generated.',
+    };
+  }
+
+  const resetToken = jwt.sign(
+    { userId: user.id, purpose: 'password-reset' },
+    getResetSigningKey(user.password),
+    { expiresIn: '15m' }
+  );
+
+  const isDev = process.env.NODE_ENV !== 'production';
+  if (isDev) {
+    logger.info(`[DEV] Password reset token generated for ${cleanEmail}: ${resetToken}`);
+  } else {
+    logger.info(`Password reset requested for ${cleanEmail}`);
+  }
+
+  return {
+    sent: true,
+    message: isDev
+      ? 'Reset token generated (dev mode). Paste the token below to set a new password.'
+      : 'If an active account matches that email, a password reset token has been issued.',
+    ...(isDev ? { resetToken, expiresInMinutes: 15 } : {}),
+  };
+};
+
+/**
+ * Reset password using a valid reset token.
+ */
+const resetPassword = async (token, newPassword) => {
+  const decodedUnverified = jwt.decode(token);
+  if (!decodedUnverified || !decodedUnverified.userId || decodedUnverified.purpose !== 'password-reset') {
+    throw new AuthenticationError('Invalid or expired password reset token');
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { id: decodedUnverified.userId },
+  });
+
+  if (!user || !user.isActive) {
+    throw new AuthenticationError('Invalid or expired password reset token');
+  }
+
+  if (normalizeEmail(user.email) === DEMO_EMAIL) {
+    throw new ValidationError(
+      'Password resets are disabled for the shared demo account. Use demo@insightiq.ai / Demo@1234 to sign in.'
+    );
+  }
+
+  try {
+    const verified = jwt.verify(token, getResetSigningKey(user.password));
+    if (verified.purpose !== 'password-reset') {
+      throw new Error('Invalid token purpose');
+    }
+  } catch {
+    throw new AuthenticationError('Invalid or expired password reset token');
+  }
+
+  const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: user.id },
+      data: { password: hashedPassword },
+    }),
+    prisma.refreshToken.deleteMany({
+      where: { userId: user.id },
+    }),
+  ]);
+
+  logger.info(`Password reset completed for user: ${user.email}`);
+  return { reset: true };
 };
 
 module.exports = {
@@ -201,4 +320,6 @@ module.exports = {
   logout,
   verifyPassword,
   updateProfile,
+  requestPasswordReset,
+  resetPassword,
 };

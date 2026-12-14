@@ -18,7 +18,20 @@ const loginSchema = z.object({
 });
 
 const updateProfileSchema = z.object({
-  fullName: z.string().min(2).optional(),
+  fullName: z.string().min(2, 'Full name must be at least 2 characters').optional(),
+  email: z.string().email('Invalid email address').optional(),
+  password: z.string().min(6, 'Password must be at least 6 characters').optional(),
+  age: z.union([z.coerce.number().int().min(13).max(120), z.literal(''), z.null()]).optional(),
+  company: z.string().max(120).nullable().optional(),
+});
+
+const forgotPasswordSchema = z.object({
+  email: z.string().email('Invalid email address'),
+});
+
+const resetPasswordSchema = z.object({
+  token: z.string().min(1, 'Reset token is required'),
+  newPassword: z.string().min(6, 'New password must be at least 6 characters'),
 });
 
 // ============================================
@@ -75,11 +88,12 @@ const userRoleSchema = z.object({
 const validate = (data, schema) => {
   const result = schema.safeParse(data);
   if (!result.success) {
-    const errors = result.error.errors.map((e) => ({
-      field: e.path.join('.'),
+    const rawErrors = result.error?.issues || result.error?.errors || [];
+    const errors = rawErrors.map((e) => ({
+      field: Array.isArray(e.path) ? e.path.join('.') : '',
       message: e.message,
     }));
-    const error = new Error('Validation failed');
+    const error = new Error(errors[0]?.message || 'Validation failed');
     error.statusCode = 400;
     error.errors = errors;
     throw error;
@@ -93,6 +107,8 @@ module.exports = {
   userCreateSchema,
   loginSchema,
   updateProfileSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
   // Datasets
   datasetCreateSchema,
   // Analytics
